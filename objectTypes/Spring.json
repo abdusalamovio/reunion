@@ -18,8 +18,8 @@
 			{
 				"frames": [
 					{
-						"width": 192,
-						"height": 256,
+						"width": 384,
+						"height": 512,
 						"originX": 0.5,
 						"originY": 1,
 						"originalSource": "",
@@ -55,8 +55,8 @@
 			{
 				"frames": [
 					{
-						"width": 88,
-						"height": 118,
+						"width": 176,
+						"height": 236,
 						"originX": 0.5,
 						"originY": 1,
 						"originalSource": "",
@@ -83,6 +83,80 @@
 				],
 				"sid": 410882317450206,
 				"name": "Nursery",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			},
+			{
+				"frames": [
+					{
+						"width": 384,
+						"height": 512,
+						"originX": 0.5,
+						"originY": 1,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 6236199,
+						"collisionPoly": {
+							"points": [
+								0.04,
+								0,
+								0.96,
+								0,
+								0.96,
+								1,
+								0.04,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 360051135417218,
+				"name": "Yard",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 0
+			},
+			{
+				"frames": [
+					{
+						"width": 384,
+						"height": 512,
+						"originX": 0.5,
+						"originY": 1,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5957368,
+						"collisionPoly": {
+							"points": [
+								0.04,
+								0,
+								0.96,
+								0,
+								0.96,
+								1,
+								0.04,
+								1
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 955753369238875,
+				"name": "NewWorkshop",
 				"isLooping": false,
 				"isPingPong": false,
 				"repeatCount": 1,
