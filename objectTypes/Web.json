@@ -1,0 +1,230 @@
+{
+	"name": "Web",
+	"plugin-id": "Sprite",
+	"sid": 527933883608058,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 176,
+						"height": 71,
+						"originX": 0.5,
+						"originY": 0.493,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 7947163,
+						"collisionPoly": {
+							"points": [
+								0.3722,
+								0.1761,
+								0.6278,
+								0.1761,
+								0.6278,
+								0.8099,
+								0.3722,
+								0.8099
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 176,
+						"height": 71,
+						"originX": 0.5,
+						"originY": 0.493,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 1266288,
+						"collisionPoly": {
+							"points": [
+								0.3722,
+								0.1761,
+								0.6278,
+								0.1761,
+								0.6278,
+								0.8099,
+								0.3722,
+								0.8099
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 176,
+						"height": 71,
+						"originX": 0.5,
+						"originY": 0.493,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 7707637,
+						"collisionPoly": {
+							"points": [
+								0.3722,
+								0.1761,
+								0.6278,
+								0.1761,
+								0.6278,
+								0.8099,
+								0.3722,
+								0.8099
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 588227024401978,
+				"name": "FlyR",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 1,
+				"speed": 10
+			},
+			{
+				"frames": [
+					{
+						"width": 176,
+						"height": 71,
+						"originX": 0.5,
+						"originY": 0.493,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3715880,
+						"collisionPoly": {
+							"points": [
+								0.3722,
+								0.1761,
+								0.6278,
+								0.1761,
+								0.6278,
+								0.8099,
+								0.3722,
+								0.8099
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 176,
+						"height": 71,
+						"originX": 0.5,
+						"originY": 0.493,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 3332188,
+						"collisionPoly": {
+							"points": [
+								0.3722,
+								0.1761,
+								0.6278,
+								0.1761,
+								0.6278,
+								0.8099,
+								0.3722,
+								0.8099
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 176,
+						"height": 71,
+						"originX": 0.5,
+						"originY": 0.493,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5676983,
+						"collisionPoly": {
+							"points": [
+								0.3722,
+								0.1761,
+								0.6278,
+								0.1761,
+								0.6278,
+								0.8099,
+								0.3722,
+								0.8099
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 207264321674666,
+				"name": "FlyL",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 1,
+				"speed": 10
+			},
+			{
+				"frames": [
+					{
+						"width": 176,
+						"height": 71,
+						"originX": 0.5,
+						"originY": 0.493,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5718991,
+						"collisionPoly": {
+							"points": [
+								0.3722,
+								0.1761,
+								0.6278,
+								0.1761,
+								0.6278,
+								0.8099,
+								0.3722,
+								0.8099
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 816884877038219,
+				"name": "Stuck",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 1
+			}
+		],
+		"subfolders": []
+	}
+}
