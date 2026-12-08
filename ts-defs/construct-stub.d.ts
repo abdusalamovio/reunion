@@ -11,6 +11,7 @@ interface IPlatformBehaviorInstance
 	setVector(vectorX: number, vectorY: number): void;
 	vectorX: number;
 	vectorY: number;
+	maxSpeed: number;
 	gravity: number;
 	readonly isOnFloor: boolean;
 }
@@ -29,7 +30,9 @@ interface IWorldInstance extends IInstance
 	y: number;
 	width: number;
 	height: number;
+	angle: number;
 	opacity: number;
+	colorRgb: [number, number, number];
 	isVisible: boolean;
 	isCollisionEnabled: boolean;
 	setSize(width: number, height: number): void;
@@ -105,7 +108,6 @@ interface IProjectObjects
 	readonly NurseryFloor: IObjectType<InstanceType.NurseryFloor>;
 	readonly NurseryPedestal: IObjectType<InstanceType.NurseryPedestal>;
 	readonly NurseryColumn: IObjectType<InstanceType.NurseryColumn>;
-	readonly NurseryBackdrop3: IObjectType<InstanceType.NurseryBackdrop3>;
 	readonly NurseryBackdrop2: IObjectType<InstanceType.NurseryBackdrop2>;
 	readonly NurseryBackdrop1: IObjectType<InstanceType.NurseryBackdrop1>;
 	readonly WorkshopBackdrop1: IObjectType<InstanceType.WorkshopBackdrop1>;
@@ -119,7 +121,40 @@ interface IProjectObjects
 	readonly WorkshopBracket: IObjectType<InstanceType.WorkshopBracket>;
 	readonly WorkshopColumn: IObjectType<InstanceType.WorkshopColumn>;
 	readonly WorkshopBackdrop2: IObjectType<InstanceType.WorkshopBackdrop2>;
-	readonly WorkshopBackdrop3: IObjectType<InstanceType.WorkshopBackdrop3>;
+	readonly Spider: IObjectType<InstanceType.Spider>;
+	readonly Web: IObjectType<InstanceType.Web>;
+	readonly Drone: IObjectType<InstanceType.Drone>;
+	readonly DroneBolt: IObjectType<InstanceType.DroneBolt>;
+	readonly Furnace: IObjectType<InstanceType.Furnace>;
+	readonly Automaton: IObjectType<InstanceType.Automaton>;
+	readonly YardBackdrop1: IObjectType<InstanceType.YardBackdrop1>;
+	readonly YardBackdrop2: IObjectType<InstanceType.YardBackdrop2>;
+	readonly YardPlatformS: IObjectType<InstanceType.YardPlatformS>;
+	readonly YardPlatformM: IObjectType<InstanceType.YardPlatformM>;
+	readonly YardPlatformL: IObjectType<InstanceType.YardPlatformL>;
+	readonly YardPedestal: IObjectType<InstanceType.YardPedestal>;
+	readonly YardColumn: IObjectType<InstanceType.YardColumn>;
+	readonly YardFloor: IObjectType<InstanceType.YardFloor>;
+	readonly Mutt: IObjectType<InstanceType.Mutt>;
+	readonly Dachshund: IObjectType<InstanceType.Dachshund>;
+	readonly Crow: IObjectType<InstanceType.Crow>;
+	readonly Shepherd: IObjectType<InstanceType.Shepherd>;
+	readonly NewWorkshopBackdrop1: IObjectType<InstanceType.NewWorkshopBackdrop1>;
+	readonly NewWorkshopBackdrop2: IObjectType<InstanceType.NewWorkshopBackdrop2>;
+	readonly NewWorkshopPlatformS: IObjectType<InstanceType.NewWorkshopPlatformS>;
+	readonly NewWorkshopPlatformM: IObjectType<InstanceType.NewWorkshopPlatformM>;
+	readonly NewWorkshopPlatformL: IObjectType<InstanceType.NewWorkshopPlatformL>;
+	readonly NewWorkshopPedestal: IObjectType<InstanceType.NewWorkshopPedestal>;
+	readonly NewWorkshopColumn: IObjectType<InstanceType.NewWorkshopColumn>;
+	readonly NewWorkshopFloor: IObjectType<InstanceType.NewWorkshopFloor>;
+	readonly Tank: IObjectType<InstanceType.Tank>;
+	readonly TankBolt: IObjectType<InstanceType.TankBolt>;
+	readonly Jet: IObjectType<InstanceType.Jet>;
+	readonly JetBomb: IObjectType<InstanceType.JetBomb>;
+	readonly Turret: IObjectType<InstanceType.Turret>;
+	readonly TurretBolt: IObjectType<InstanceType.TurretBolt>;
+	readonly Perfect: IObjectType<InstanceType.Perfect>;
+	readonly DarkOrb: IObjectType<InstanceType.DarkOrb>;
 }
 
 declare namespace InstanceType
@@ -133,10 +168,17 @@ declare namespace InstanceType
 	};
 	type Bird = Mouse;
 	type Caterpillar = Mouse;
+	type Spider = Mouse;
+	type Drone = Mouse;
+
+	type Furnace = ISpriteInstance & {
+		instVars: { health: number };
+	};
 
 	type Boss = ISpriteInstance & {
 		instVars: { health: number };
 	};
+	type Automaton = Boss;
 
 	type Wrench = ISpriteInstance;
 	type Part = ISpriteInstance;
@@ -154,7 +196,6 @@ declare namespace InstanceType
 	type NurseryFloor = ISpriteInstance;
 	type NurseryPedestal = ISpriteInstance;
 	type NurseryColumn = ISpriteInstance;
-	type NurseryBackdrop3 = ISpriteInstance;
 	type NurseryBackdrop2 = ISpriteInstance;
 	type NurseryBackdrop1 = ISpriteInstance;
 	type WorkshopBackdrop1 = ISpriteInstance;
@@ -168,5 +209,37 @@ declare namespace InstanceType
 	type WorkshopBracket = ISpriteInstance;
 	type WorkshopColumn = ISpriteInstance;
 	type WorkshopBackdrop2 = ISpriteInstance;
-	type WorkshopBackdrop3 = ISpriteInstance;
+	type Web = ISpriteInstance;
+	type DroneBolt = ISpriteInstance;
+	type YardBackdrop1 = ISpriteInstance;
+	type YardBackdrop2 = ISpriteInstance;
+	type YardPlatformS = ISpriteInstance;
+	type YardPlatformM = ISpriteInstance;
+	type YardPlatformL = ISpriteInstance;
+	type YardPedestal = ISpriteInstance;
+	type YardColumn = ISpriteInstance;
+	type YardFloor = ISpriteInstance;
+	type PatrolEnemy = ISpriteInstance & {
+		instVars: { PatrolLeft: number; PatrolRight: number; Speed: number; Health: number };
+	};
+	type Mutt = Mouse;
+	type Dachshund = Mouse;
+	type Crow = Mouse;
+	type Shepherd = Boss;
+	type NewWorkshopBackdrop1 = ISpriteInstance;
+	type NewWorkshopBackdrop2 = ISpriteInstance;
+	type NewWorkshopPlatformS = ISpriteInstance;
+	type NewWorkshopPlatformM = ISpriteInstance;
+	type NewWorkshopPlatformL = ISpriteInstance;
+	type NewWorkshopPedestal = ISpriteInstance;
+	type NewWorkshopColumn = ISpriteInstance;
+	type NewWorkshopFloor = ISpriteInstance;
+	type Tank = PatrolEnemy;
+	type TankBolt = ISpriteInstance;
+	type Jet = PatrolEnemy;
+	type JetBomb = ISpriteInstance;
+	type Turret = ISpriteInstance & { instVars: { Health: number } };
+	type TurretBolt = ISpriteInstance;
+	type Perfect = ISpriteInstance & { instVars: { Health: number } };
+	type DarkOrb = ISpriteInstance;
 }
