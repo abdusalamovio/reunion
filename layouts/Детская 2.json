@@ -5,7 +5,76 @@
 			"name": "Фон",
 			"overriden": 0,
 			"subLayers": [],
-			"instances": [],
+			"instances": [
+				{
+					"type": "NurseryBackdrop2",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 40211,
+					"sid": 278251779513101,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 480.0,
+						"y": 125.0,
+						"width": 961.0,
+						"height": 250,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "NurseryBackdrop2",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 1,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 40212,
+					"sid": 382083217647286,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1440.0,
+						"y": 125.0,
+						"width": 961.0,
+						"height": 250,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				}
+			],
 			"sid": 420000000000042,
 			"effectTypes": [],
 			"isInitiallyVisible": true,
@@ -41,40 +110,6 @@
 			"overriden": 0,
 			"subLayers": [],
 			"instances": [
-				{
-					"type": "NurseryBackdrop2",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 97,
-					"sid": 440408817221248,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 971.6574249267578,
-						"y": 123.90284399701693,
-						"width": 1962,
-						"height": 630.934988885849,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
 				{
 					"type": "Ground",
 					"properties": {
@@ -574,43 +609,6 @@
 						"height": 30.4,
 						"originX": 0.5,
 						"originY": 0.8289,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Mouse",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "RunL",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 20017,
-					"sid": 420000000000039,
-					"tags": "",
-					"instanceVariables": {
-						"health": 2,
-						"patrolRange": 37
-					},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1618.61,
-						"y": 226,
-						"width": 44,
-						"height": 32.8,
-						"originX": 0.5,
-						"originY": 0.7927,
 						"color": [
 							1,
 							1,
@@ -1941,46 +1939,6 @@
 					}
 				},
 				{
-					"type": "NurseryPlatformL",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 70,
-					"sid": 338358549300913,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"JumpThru": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1627.748291015625,
-						"y": 70.54313659667969,
-						"width": 89.97206201625727,
-						"height": 32.87021911340105,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
 					"type": "NurseryColumn",
 					"properties": {
 						"initially-visible": true,
@@ -2065,119 +2023,31 @@
 					}
 				},
 				{
-					"type": "Spring",
+					"type": "Boss",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Nursery",
+						"initial-animation": "IdleL",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 73,
-					"sid": 478972995004465,
+					"uid": 40015,
+					"sid": 996082171380017,
 					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"Solid": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": false,
-								"tags": ""
-							}
-						}
+					"instanceVariables": {
+						"health": 8
 					},
+					"behaviors": {},
 					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 1683.7117965758175,
-						"y": 226.1338653564453,
-						"width": 34.32492254514585,
-						"height": 47.577522196695895,
+						"x": 1670.0,
+						"y": 226.0,
+						"width": 78.8,
+						"height": 58.8,
 						"originX": 0.5,
-						"originY": 1,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "NurseryPlatformS",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 74,
-					"sid": 321998864126109,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"JumpThru": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1537.845458984375,
-						"y": 124.56769561767578,
-						"width": 52.582319279527155,
-						"height": 31.654294237995742,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "NurseryPedestal",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 75,
-					"sid": 527350023013517,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"Solid": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1555.99755859375,
-						"y": 196.3123016357422,
-						"width": 36.22682046492355,
-						"height": 72.8452571057947,
-						"originX": 0.5,
-						"originY": 0.5,
+						"originY": 0.9348,
 						"color": [
 							1,
 							1,
