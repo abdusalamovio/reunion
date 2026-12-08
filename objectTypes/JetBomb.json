@@ -1,0 +1,130 @@
+{
+	"name": "JetBomb",
+	"plugin-id": "Sprite",
+	"sid": 400514798240260,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 64,
+						"height": 30,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 4856895,
+						"collisionPoly": {
+							"points": [
+								0.1324,
+								0.0,
+								0.8676,
+								0.0,
+								0.8676,
+								1.0,
+								0.1324,
+								1.0
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 30,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 7406861,
+						"collisionPoly": {
+							"points": [
+								0.1324,
+								0.0,
+								0.8676,
+								0.0,
+								0.8676,
+								1.0,
+								0.1324,
+								1.0
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 30,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 6596127,
+						"collisionPoly": {
+							"points": [
+								0.1324,
+								0.0,
+								0.8676,
+								0.0,
+								0.8676,
+								1.0,
+								0.1324,
+								1.0
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 64,
+						"height": 30,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 5626074,
+						"collisionPoly": {
+							"points": [
+								0.1324,
+								0.0,
+								0.8676,
+								0.0,
+								0.8676,
+								1.0,
+								0.1324,
+								1.0
+							]
+						},
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 470618387891975,
+				"name": "Default",
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 12
+			}
+		],
+		"subfolders": []
+	}
+}
