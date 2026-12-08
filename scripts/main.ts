@@ -6,10 +6,18 @@ const GAME_LAYER = "Игра";
 // Ввод
 
 const KEY_LEFT = "KeyA";
+const KEY_LEFT_ALT = "ArrowLeft";
 const KEY_RIGHT = "KeyD";
+const KEY_RIGHT_ALT = "ArrowRight";
 const KEY_UP = "KeyW";      // по лестнице вверх
+const KEY_UP_ALT = "ArrowUp";
 const KEY_DOWN = "KeyS";    // по лестнице вниз
+const KEY_DOWN_ALT = "ArrowDown";
 const KEY_JUMP = "Space";
+const KEY_DASH = "ShiftLeft";
+const KEY_DASH_ALT = "ShiftRight";
+const KEY_ATTACK_ALT = "KeyJ";
+const KEY_ATTACK_ALT2 = "KeyF";
 const MOUSE_LEFT_BUTTON = 0;
 
 // Камера
@@ -33,8 +41,22 @@ const JUMP_RISE_SPEED = -150;
 const JUMP_FALL_SPEED = 120;
 const ANIM_MOVE_THRESHOLD = 12;
 const ATTACK_ANIMATION_TIME = 6 / 16;
+const ATTACK2_ANIMATION_TIME = 5 / 14;
+const ATTACK3_ANIMATION_TIME = 6 / 14;
 const HURT_ANIMATION_TIME = 6 / 12;
+const DIE_ANIMATION_TIME = 5 / 8;
 const PICKUP_ANIMATION_TIME = 6 / 10;
+
+// Комбо, рывок и здоровье Олли
+const COMBO_WINDOW = 0.65;
+const DASH_SPEED = 360;
+const DASH_DURATION = 0.16;
+const DASH_COOLDOWN = 0.70;
+const OLLY_BASE_HEALTH = 5;
+const PARTS_PER_HEAL = 5;
+const COYOTE_TIME = 0.10;
+const JUMP_BUFFER_TIME = 0.10;
+const JUMP_STRENGTH = 410;
 
 // Удар ключом
 
@@ -53,7 +75,8 @@ const SWING_KNOCKBACK = 8;
 
 // Враги
 
-type EnemyInstance = InstanceType.Mouse | InstanceType.Bird | InstanceType.Caterpillar;
+type EnemyInstance = InstanceType.Mouse | InstanceType.Bird | InstanceType.Caterpillar
+	| InstanceType.Spider | InstanceType.Drone;
 
 interface EnemyKind
 {
@@ -67,6 +90,7 @@ interface EnemyKind
 	readonly hurtTime: number;
 	readonly explodeTime: number;
 	readonly flying: boolean;
+	readonly shoots?: "web" | "bolt";
 }
 
 const MOUSE: EnemyKind = {
@@ -86,6 +110,64 @@ const CATERPILLAR: EnemyKind = {
 	attackTime: 9 / 14, hitTime: 6 / 14, hurtTime: 5 / 12, explodeTime: 8 / 12,
 	flying: false,
 };
+
+const SPIDER: EnemyKind = {
+	speed: 32, dashSpeed: 0, sightX: 150, sightY: 36, attackRange: 150,
+	attackTime: 8 / 10, hitTime: 4 / 10, hurtTime: 2 / 6, explodeTime: 5 / 12,
+	flying: false, shoots: "web",
+};
+
+const DRONE: EnemyKind = {
+	speed: 38, dashSpeed: 72, sightX: 165, sightY: 115, attackRange: 100,
+	attackTime: 6 / 8, hitTime: 3.5 / 8, hurtTime: 0.25, explodeTime: 6 / 12,
+	flying: true, shoots: "bolt",
+};
+
+// Паутина, заряд дрона, мини-печь и босс автоматон-печь
+
+const WEB_SPEED = 165;
+const WEB_LIFE = 1.6;
+const WEB_SLOW = 0.45;
+const WEB_HOLD = 2.2;
+const WEB_WIDTH = 39.1;
+const WEB_HEIGHT = 15.8;
+
+const DRONE_DESCENT = 24;
+const DRONE_FLOOR_CLEARANCE = 22;
+const BOLT_SPEED = 185;
+const BOLT_LIFE = 2.2;
+const BOLT_WIDTH = 18.3;
+const BOLT_HEIGHT = 14.7;
+
+const FURNACE_SIGHT_X = 145;
+const FURNACE_SIGHT_Y = 65;
+const FURNACE_POWER_TIME = 4 / 6;
+const FURNACE_SUCK_TIME = 1.6;
+const FURNACE_HURT_TIME = 4 / 8;
+const FURNACE_EXPLODE_TIME = 4 / 8;
+const FURNACE_COOLDOWN = 1.3;
+const FURNACE_RANGE = 135;
+const FURNACE_PULL = 62;       // слабее босса (AUTOMATON_SUCK_PULL)
+const SWALLOW_DISTANCE = 18;
+
+const AUTOMATON_IDLE_FPS = 7;
+const AUTOMATON_WAKE_DISTANCE = 220;
+const AUTOMATON_REST = 1.05;
+const AUTOMATON_REST_ENRAGED = 0.6;
+const AUTOMATON_FLAME_FRAMES = [0.14, 0.12, 0.12, 0.12, 0.12, 0.14, 0.2];
+const AUTOMATON_SUCK_FRAMES = [0.14, 0.14, 0.28, 0.28, 0.28, 0.28, 0.2];
+const AUTOMATON_BEAM_FRAMES = [0.14, 0.14, 0.14, 0.14, 0.14, 0.14, 0.14, 0.22];
+const AUTOMATON_HURT_FRAMES = [0.1, 0.1, 0.1, 0.14];
+const AUTOMATON_DIE_FRAMES = [0.22, 0.22, 0.22, 0.28];
+const AUTOMATON_CLOSE_RANGE = 88;
+const AUTOMATON_FLAME_REACH = 64;
+const AUTOMATON_FLAME_HEIGHT = 48;
+const AUTOMATON_BEAM_REACH = 88;
+const AUTOMATON_BEAM_HEIGHT = 50;
+const AUTOMATON_SUCK_RANGE = 190;
+const AUTOMATON_SUCK_PULL = 105;
+const AUTOMATON_VORTEX_HIT = 28;
+const SCORCH_TIME = 1.1;
 
 const ENEMY_ATTACK_COOLDOWN = 0.9;
 const ENEMY_STOP_SHORT = 2;    // в погоне встаёт на attackRange − это, тела не касаются
@@ -186,8 +268,10 @@ const FALL_MARGIN = 80;
 // детская и старая мастерская; новая мастерская и двор ждут дизайна.
 // Новые макеты дописывай сюда.
 const LEVELS: ReadonlyArray<string> = [
-	"Детская 1", "Детская 2", "Детская 3",
-	"Старая мастерская 1", "Старая мастерская 2", "Старая мастерская 3",
+	"Детская 1", "Детская 2",
+	"Старая мастерская 1", "Старая мастерская 2",
+	"Двор 1", "Двор 2",
+	"Новая мастерская 1", "Новая мастерская 2",
 ];
 
 // Выход в следующий уровень — стимпанк-портал в конце макета: Олли входит в
@@ -209,6 +293,10 @@ const heldKeys = new Set<string>();
 
 let climbing = false;
 let ollyGravity = 0;   // тяжесть Olly с макета: на лестнице она выключается
+let ollyMaxSpeed = 150;
+let webSlowLeft = 0;
+let webOverlay: InstanceType.Web | null = null;
+let scorchLeft = 0;
 
 let facing: 1 | -1 = 1;
 
@@ -216,6 +304,24 @@ let swing: InstanceType.Wrench | null = null;
 let swingCooldownLeft = 0;
 let swingLifeLeft = 0;
 let swingWindupLeft = 0;
+let comboStep: 1 | 2 | 3 = 1;
+let comboResetLeft = 0;
+
+let dashTimeLeft = 0;
+let dashCooldownLeft = 0;
+let coyoteLeft = 0;
+let jumpBufferLeft = 0;
+let shakeTimeLeft = 0;
+let shakeIntensity = 0;
+let upgradeGlowLeft = 0;
+
+// Здоровье Олли и прогресс улучшений (сохраняется между уровнями)
+let ollyMaxHealth = OLLY_BASE_HEALTH;
+let ollyHealth = OLLY_BASE_HEALTH;
+let ollyDyingLeft = 0;
+let collectedParts = 0;
+let collectedCores = 0;
+let wrenchBaseDamage = 1;
 
 interface OneShot
 {
@@ -284,6 +390,38 @@ interface CubeState
 
 const cubeStates = new Map<number, CubeState>();
 
+interface WebState
+{
+	readonly direction: 1 | -1;
+	life: number;
+}
+
+const webStates = new Map<number, WebState>();
+const boltStates = new Map<number, CubeState>();
+
+type FurnaceMode = "idle" | "power" | "suck" | "hurt" | "dying";
+
+interface FurnaceState
+{
+	readonly instance: InstanceType.Furnace;
+	mode: FurnaceMode;
+	timeLeft: number;
+	cooldownLeft: number;
+}
+
+const furnaceStates = new Map<number, FurnaceState>();
+
+type AutomatonPhase = "sleep" | "rest" | "flame1" | "flame2" | "suck" | "beam" | "hurt" | "dead";
+
+let automaton: InstanceType.Automaton | null = null;
+let automatonPhase: AutomatonPhase = "sleep";
+let automatonTime = 0;
+let automatonFacing: 1 | -1 = -1;
+let automatonFloorY = 0;
+let automatonStruck = false;
+let automatonHurtThisRest = false;
+let automatonMaxHealth = 1;
+
 let core: InstanceType.Core | null = null;
 let coreBaseY = 0;
 
@@ -314,7 +452,20 @@ function OnBeforeProjectStart(rt: IRuntime): void
 	// Каждый следующий макет-уровень начинается заново: свой Олли, враги, арена.
 	runtime.addEventListener("beforeanylayoutstart", () => StartLevel());
 
-	runtime.addEventListener("keydown", (e: KeyboardEvent) => heldKeys.add(e.code));
+	runtime.addEventListener("keydown", (e: KeyboardEvent) =>
+	{
+		const wasHeld = heldKeys.has(e.code);
+		heldKeys.add(e.code);
+		if (!wasHeld)
+		{
+			if (e.code === KEY_DASH || e.code === KEY_DASH_ALT)
+				TryDash();
+			else if (e.code === KEY_ATTACK_ALT || e.code === KEY_ATTACK_ALT2)
+				TrySwing();
+			else if (e.code === KEY_JUMP)
+				jumpBufferLeft = JUMP_BUFFER_TIME;
+		}
+	});
 	runtime.addEventListener("keyup", (e: KeyboardEvent) => heldKeys.delete(e.code));
 	runtime.addEventListener("mousedown", (e: MouseEvent) => OnMouseDown(e));
 
@@ -333,13 +484,31 @@ function StartLevel(): void
 	spawnY = olly.y;
 
 	enemyStates.clear();
+	furnaceStates.clear();
 	partStates.clear();
 	cubeStates.clear();
+	webStates.clear();
+	boltStates.clear();
 	swingHitUids.clear();
 	swing = null;
 	swingCooldownLeft = swingLifeLeft = swingWindupLeft = 0;
+	comboStep = 1;
+	comboResetLeft = 0;
+	dashTimeLeft = 0;
+	dashCooldownLeft = 0;
+	coyoteLeft = 0;
+	jumpBufferLeft = 0;
+	shakeTimeLeft = 0;
+	shakeIntensity = 0;
+	upgradeGlowLeft = 0;
+	ollyHealth = ollyMaxHealth;
+	ollyDyingLeft = 0;
+	olly.opacity = 1;
 	oneShot = null;
 	contactCooldownLeft = 0;
+	webSlowLeft = 0;
+	webOverlay = null;
+	scorchLeft = 0;
 	facing = 1;
 
 	boss = null;
@@ -351,6 +520,14 @@ function StartLevel(): void
 	bossVX = bossVY = 0;
 	bossAirborne = false;
 	bossStruck = false;
+
+	automaton = null;
+	automatonPhase = "sleep";
+	automatonTime = 0;
+	automatonFacing = -1;
+	automatonStruck = false;
+	automatonHurtThisRest = false;
+
 	core = null;
 
 	leavingLevel = false;
@@ -359,9 +536,14 @@ function StartLevel(): void
 	portalTimeLeft = 0;
 
 	CollectEnemyStates();
+	CollectFurnaces();
 	CollectBoss();
+	CollectAutomaton();
+	CollectLoc34();
 
 	ollyGravity = olly.behaviors.Platform.gravity;
+	ollyMaxSpeed = olly.behaviors.Platform.maxSpeed;
+	olly.colorRgb = [1, 1, 1];
 	climbing = false;
 
 	const viewportHeight = runtime.getViewportSize()[1];
@@ -414,6 +596,8 @@ function CollectEnemyStates(): void
 		[runtime.objects.Mouse, MOUSE],
 		[runtime.objects.Bird, BIRD],
 		[runtime.objects.Caterpillar, CATERPILLAR],
+		[runtime.objects.Spider, SPIDER],
+		[runtime.objects.Drone, DRONE],
 	];
 
 	for (const [objectType, kind] of kinds)
@@ -437,17 +621,35 @@ function Tick(): void
 
 	const dt = runtime.dt;
 
-	UpdateMovement();
+	if (ollyDyingLeft > 0)
+	{
+		ollyDyingLeft -= dt;
+		UpdateAnimation(dt);
+		if (ollyDyingLeft <= 0)
+			RespawnOlly();
+		return;
+	}
+
+	UpdateDash(dt);
+	if (dashTimeLeft <= 0)
+		UpdateMovement(dt);
+	UpdateWebSlow(dt);
 	UpdateLadders();
 	UpdateSprings();
 	UpdateFacing();
 	UpdateSwing(dt);
 	UpdateEnemies(dt);
+	UpdateFurnaces(dt);
 	UpdateBoss(dt);
+	UpdateAutomaton(dt);
+	UpdateLoc34(dt);
 	UpdateCubes(dt);
+	UpdateWebs(dt);
+	UpdateBolts(dt);
 	UpdateContactDamage(dt);
 	UpdateParts(dt);
 	UpdateCore();
+	UpdateScorch(dt);
 	UpdateAnimation(dt);
 	CheckFellOutOfLevel();
 	UpdateCamera();
@@ -456,18 +658,32 @@ function Tick(): void
 
 // Движение Олли
 
-// Передаёт зажатые A/D/пробел в поведение Platform.
-function UpdateMovement(): void
+// Передаёт зажатые A/D/пробел в поведение Platform с coyote time и jump buffer.
+function UpdateMovement(dt: number): void
 {
 	const platform = olly.behaviors.Platform;
 
-	if (heldKeys.has(KEY_LEFT))
+	if (heldKeys.has(KEY_LEFT) || heldKeys.has(KEY_LEFT_ALT))
 		platform.simulateControl("left");
 
-	if (heldKeys.has(KEY_RIGHT))
+	if (heldKeys.has(KEY_RIGHT) || heldKeys.has(KEY_RIGHT_ALT))
 		platform.simulateControl("right");
 
-	if (heldKeys.has(KEY_JUMP))
+	if (platform.isOnFloor)
+		coyoteLeft = COYOTE_TIME;
+	else if (coyoteLeft > 0)
+		coyoteLeft = Math.max(0, coyoteLeft - dt);
+
+	if (jumpBufferLeft > 0)
+		jumpBufferLeft = Math.max(0, jumpBufferLeft - dt);
+
+	if (jumpBufferLeft > 0 && coyoteLeft > 0)
+	{
+		jumpBufferLeft = 0;
+		coyoteLeft = 0;
+		platform.setVector(platform.vectorX, -JUMP_STRENGTH);
+	}
+	else if (heldKeys.has(KEY_JUMP))
 		platform.simulateControl("jump");
 }
 
@@ -488,8 +704,8 @@ function UpdateFacing(): void
 function UpdateLadders(): void
 {
 	const platform = olly.behaviors.Platform;
-	const up = heldKeys.has(KEY_UP);
-	const down = heldKeys.has(KEY_DOWN);
+	const up = heldKeys.has(KEY_UP) || heldKeys.has(KEY_UP_ALT);
+	const down = heldKeys.has(KEY_DOWN) || heldKeys.has(KEY_DOWN_ALT);
 	const ladder = LadderAtOlly();
 
 	if (!ladder)
@@ -589,15 +805,74 @@ function OnMouseDown(e: MouseEvent): void
 		TrySwing();
 }
 
-// Начинает удар, если прошла пауза: анимация сразу, попадание позже.
-function TrySwing(): void
+// Рывок с неуязвимостью (Shift).
+function TryDash(): void
 {
-	if (swingCooldownLeft > 0)
+	if (ollyDyingLeft > 0 || dashCooldownLeft > 0 || dashTimeLeft > 0)
 		return;
 
-	swingCooldownLeft = SWING_COOLDOWN;
+	if (climbing)
+		StopClimbing(0);
+
+	dashTimeLeft = DASH_DURATION;
+	dashCooldownLeft = DASH_COOLDOWN;
+	olly.behaviors.Platform.gravity = 0;
+	olly.behaviors.Platform.setVector(facing * DASH_SPEED, 0);
+	olly.opacity = 0.65;
+}
+
+function UpdateDash(dt: number): void
+{
+	if (dashCooldownLeft > 0)
+		dashCooldownLeft = Math.max(0, dashCooldownLeft - dt);
+
+	if (dashTimeLeft <= 0)
+		return;
+
+	dashTimeLeft -= dt;
+	olly.behaviors.Platform.setVector(facing * DASH_SPEED, 0);
+
+	if (dashTimeLeft <= 0)
+	{
+		olly.behaviors.Platform.gravity = ollyGravity;
+		olly.behaviors.Platform.setVector(facing * ollyMaxSpeed * 0.5, 0);
+		olly.opacity = 1;
+	}
+}
+
+function RespawnOlly(): void
+{
+	ollyHealth = ollyMaxHealth;
+	ollyDyingLeft = 0;
+	contactCooldownLeft = 1.0;
+	webSlowLeft = 0;
+	scorchLeft = 0;
+	olly.opacity = 1;
+	olly.colorRgb = [1, 1, 1];
+	olly.behaviors.Platform.maxSpeed = ollyMaxSpeed;
+	olly.x = spawnX;
+	olly.y = spawnY;
+	StopClimbing(0);
+	olly.behaviors.Platform.setVector(0, 0);
+	oneShot = null;
+	SnapCameraToOlly();
+}
+
+// Начинает удар в 3-ударном комбо (Attack1 → Attack2 → Attack3).
+function TrySwing(): void
+{
+	if (ollyDyingLeft > 0 || swingCooldownLeft > 0)
+		return;
+
+	const step = comboResetLeft > 0 ? comboStep : 1;
+	comboStep = step === 1 ? 2 : step === 2 ? 3 : 1;
+	comboResetLeft = COMBO_WINDOW;
+
+	swingCooldownLeft = step === 3 ? SWING_COOLDOWN * 1.15 : SWING_COOLDOWN * 0.85;
 	swingWindupLeft = SWING_WINDUP;
-	PlayOneShot("Attack1", ATTACK_ANIMATION_TIME);
+	const anim = step === 1 ? "Attack1" : step === 2 ? "Attack2" : "Attack3";
+	const dur = step === 1 ? ATTACK_ANIMATION_TIME : step === 2 ? ATTACK2_ANIMATION_TIME : ATTACK3_ANIMATION_TIME;
+	PlayOneShot(anim, dur);
 }
 
 // Создаёт невидимую зону попадания ключа.
@@ -629,6 +904,9 @@ function UpdateSwing(dt: number): void
 	if (swingCooldownLeft > 0)
 		swingCooldownLeft -= dt;
 
+	if (comboResetLeft > 0)
+		comboResetLeft = Math.max(0, comboResetLeft - dt);
+
 	if (swingWindupLeft > 0)
 	{
 		swingWindupLeft -= dt;
@@ -644,7 +922,10 @@ function UpdateSwing(dt: number): void
 
 	AimSwing();
 	DamageEnemiesInSwing();
+	DamageFurnacesInSwing();
 	DamageBossInSwing();
+	DamageAutomatonInSwing();
+	DamageLoc34InSwing();
 
 	swingLifeLeft -= dt;
 
@@ -669,7 +950,7 @@ function DamageEnemiesInSwing(): void
 			continue;
 
 		swingHitUids.add(enemy.uid);
-		enemy.instVars.health -= 1;
+		enemy.instVars.health -= CurrentSwingDamage();
 
 		if (enemy.instVars.health > 0)
 			HurtEnemy(state);
@@ -689,6 +970,10 @@ function HurtEnemy(state: EnemyState): void
 	state.mode = "hurt";
 	state.timeLeft = state.kind.hurtTime;
 	state.direction = facing > 0 ? -1 : 1;
+
+	if (state.kind.shoots === "bolt")
+		enemy.opacity = 0.45;
+
 	SetEnemyAnimation(state, "beginning");
 }
 
@@ -699,6 +984,7 @@ function KillEnemy(state: EnemyState): void
 
 	state.mode = "dying";
 	state.timeLeft = state.kind.explodeTime;
+	enemy.opacity = 1;
 	enemy.isCollisionEnabled = false;
 	enemy.setAnimation("Explode", "beginning");
 
@@ -757,6 +1043,7 @@ function UpdateParts(dt: number): void
 		{
 			partStates.delete(part.uid);
 			part.destroy();
+			OnCollectPart();
 			PlayPickup();
 		}
 	}
@@ -791,7 +1078,10 @@ function UpdateEnemies(dt: number): void
 			case "hurt":
 				state.timeLeft -= dt;
 				if (state.timeLeft <= 0)
+				{
+					state.instance.opacity = 1;
 					state.mode = "dash";
+				}
 				break;
 
 			case "dying":
@@ -848,6 +1138,34 @@ function DashEnemy(state: EnemyState, dt: number): void
 	const dx = olly.x - enemy.x;
 	state.direction = dx >= 0 ? 1 : -1;
 
+	// Паук в погоне стоит на месте (Idle) и ждёт перезарядки выстрела паутиной.
+	if (kind.shoots === "web")
+	{
+		if (state.cooldownLeft <= 0)
+			StartEnemyAttack(state);
+
+		return;
+	}
+
+	// Дрон снижается на уровень Олли (не уходя в пол) и держит дистанцию выстрела.
+	if (kind.shoots === "bolt")
+	{
+		const floorY = FloorBelow(enemy.x, enemy.y - 10);
+		const wantY = Math.min(state.startY + DRONE_DESCENT, olly.y - OLLY_HITBOX_HEIGHT / 2);
+		FlyEnemyToward(state, Math.min(wantY, floorY - DRONE_FLOOR_CLEARANCE), kind.dashSpeed, dt);
+
+		if (Math.abs(dx) <= kind.attackRange && state.cooldownLeft <= 0)
+		{
+			StartEnemyAttack(state);
+			return;
+		}
+
+		const [left, right] = EnemyBounds(state);
+		const step = Math.min(kind.dashSpeed * dt, Math.max(0, Math.abs(dx) - (kind.attackRange - 8)));
+		enemy.x = Clamp(enemy.x + state.direction * step, left, right);
+		return;
+	}
+
 	if (kind.flying)
 		FlyEnemyToward(state, olly.y - BIRD_DIVE_HEIGHT, kind.dashSpeed, dt);
 
@@ -889,14 +1207,25 @@ function AttackWithEnemy(state: EnemyState, dt: number): void
 	{
 		state.hitDone = true;
 
-		const dx = olly.x - enemy.x;
-		const dy = olly.y - enemy.y;
-		const inFront = dx * state.direction >= -OLLY_HITBOX_WIDTH / 2;
-		const inReach = Math.abs(dx) <= kind.attackRange + ENEMY_ATTACK_REACH;
-		const sameLevel = dy > -ENEMY_BODY_HEIGHT && dy < OLLY_HITBOX_HEIGHT;
+		if (kind.shoots === "web")
+		{
+			ShootWeb(enemy.x + state.direction * 14, enemy.y - 10, state.direction);
+		}
+		else if (kind.shoots === "bolt")
+		{
+			ShootDroneBolt(enemy.x + state.direction * 16, enemy.y + 4);
+		}
+		else
+		{
+			const dx = olly.x - enemy.x;
+			const dy = olly.y - enemy.y;
+			const inFront = dx * state.direction >= -OLLY_HITBOX_WIDTH / 2;
+			const inReach = Math.abs(dx) <= kind.attackRange + ENEMY_ATTACK_REACH;
+			const sameLevel = dy > -ENEMY_BODY_HEIGHT && dy < OLLY_HITBOX_HEIGHT;
 
-		if (inFront && inReach && sameLevel)
-			HurtOlly(enemy.x, ATTACK_PUSH_X, ATTACK_PUSH_Y);
+			if (inFront && inReach && sameLevel)
+				HurtOlly(enemy.x, ATTACK_PUSH_X, ATTACK_PUSH_Y);
+		}
 	}
 
 	if (state.timeLeft <= 0)
@@ -946,10 +1275,11 @@ function FlyEnemyToward(state: EnemyState, targetY: number, speed: number, dt: n
 // Ставит анимацию по режиму и направлению врага.
 function SetEnemyAnimation(state: EnemyState, from: "beginning" | "current-frame"): void
 {
+	const shoots = state.kind.shoots;
 	const action = state.mode === "patrol" ? "Run"
-		: state.mode === "dash" ? "Dash"
+		: state.mode === "dash" ? (shoots === "web" ? "Idle" : shoots === "bolt" ? "Run" : "Dash")
 		: state.mode === "attack" ? "Attack"
-		: "Hurt";
+		: shoots === "bolt" ? "Run" : "Hurt";
 	const name = action + (state.direction > 0 ? "R" : "L");
 	const enemy = state.instance;
 
@@ -983,6 +1313,11 @@ function SupportBelow(x: number, y: number): SupportBox | null
 		[objects.WorkshopPlatformGear, 0], [objects.WorkshopPlatformS, 0],
 		[objects.NurseryPedestal, 0.07], [objects.WorkshopPedestal, 0], [objects.WorkshopBracket, 0],
 		[objects.NurseryColumn, 0.05], [objects.WorkshopColumn, 0],
+		[objects.YardPlatformS, 0], [objects.YardPlatformM, 0], [objects.YardPlatformL, 0],
+		[objects.YardPedestal, 0], [objects.YardColumn, 0],
+		[objects.NewWorkshopPlatformS, 0], [objects.NewWorkshopPlatformM, 0],
+		[objects.NewWorkshopPlatformL, 0], [objects.NewWorkshopPedestal, 0],
+		[objects.NewWorkshopColumn, 0],
 	];
 	let best: SupportBox | null = null;
 
@@ -1032,14 +1367,28 @@ function UpdateContactDamage(dt: number): void
 }
 
 // Урон Олли от любого источника: отброс, анимация, короткая неуязвимость.
-function HurtOlly(fromX: number, pushX = CONTACT_PUSH_X, pushY = CONTACT_PUSH_Y): void
+function HurtOlly(fromX: number, pushX = CONTACT_PUSH_X, pushY = CONTACT_PUSH_Y, damage = 1): void
 {
-	if (contactCooldownLeft > 0)
+	if (contactCooldownLeft > 0 || dashTimeLeft > 0 || ollyDyingLeft > 0)
 		return;
 
 	contactCooldownLeft = CONTACT_COOLDOWN;
+	ollyHealth = Math.max(0, ollyHealth - damage);
+
+	if (damage >= 2)
+		scorchLeft = SCORCH_TIME;
 
 	const away = Math.sign(olly.x - fromX) || 1;
+	TriggerShake(damage >= 2 ? 4.5 : 3.0, 0.14);
+
+	if (ollyHealth <= 0)
+	{
+		ollyDyingLeft = DIE_ANIMATION_TIME;
+		olly.behaviors.Platform.setVector(0, 0);
+		PlayOneShot("Die", DIE_ANIMATION_TIME);
+		return;
+	}
+
 	olly.behaviors.Platform.setVector(away * pushX, pushY);
 	PlayOneShot("Hurt", HURT_ANIMATION_TIME);
 }
@@ -1355,7 +1704,7 @@ function DamageBossInSwing(): void
 		return;
 
 	swingHitUids.add(boss.uid);
-	boss.instVars.health -= 1;
+	boss.instVars.health -= CurrentSwingDamage();
 	boss.opacity = BOSS_HIT_OPACITY;
 
 	if (boss.instVars.health <= 0)
@@ -1460,6 +1809,7 @@ function UpdateCore(): void
 
 	current.destroy();
 	core = null;
+	OnCollectCore();
 	PlayPickup();
 }
 
@@ -1496,7 +1846,7 @@ function UpdateAnimation(dt: number): void
 		frame = JumpFrame(platform.vectorY);
 	}
 	else if (Math.abs(platform.vectorX) > ANIM_MOVE_THRESHOLD)
-		name = "Run";
+		name = webSlowLeft > 0 ? "Walk" : "Run";
 	else
 		name = "Idle";
 
@@ -1535,18 +1885,31 @@ function JumpFrame(vectorY: number): number
 
 // Камера
 
-// Плавно ведёт камеру за Олли.
+// Плавно ведёт камеру за Олли (с микротряской при сильных ударах).
 function UpdateCamera(): void
 {
 	const [targetX, targetY] = GetCameraTarget();
 	const layout = runtime.layout;
 
 	const t = 1 - Math.exp(-CAMERA_SMOOTHING * runtime.dt);
+	let sx = layout.scrollX + (targetX - layout.scrollX) * t;
+	let sy = layout.scrollY + (targetY - layout.scrollY) * t;
 
-	layout.scrollTo(
-		layout.scrollX + (targetX - layout.scrollX) * t,
-		layout.scrollY + (targetY - layout.scrollY) * t
-	);
+	if (shakeTimeLeft > 0)
+	{
+		shakeTimeLeft = Math.max(0, shakeTimeLeft - runtime.dt);
+		const mag = shakeIntensity * (shakeTimeLeft > 0 ? 1 : 0);
+		sx += (Math.random() * 2 - 1) * mag;
+		sy += (Math.random() * 2 - 1) * mag;
+	}
+
+	layout.scrollTo(sx, sy);
+}
+
+function TriggerShake(intensity: number, duration: number): void
+{
+	shakeIntensity = Math.max(shakeIntensity, intensity);
+	shakeTimeLeft = Math.max(shakeTimeLeft, duration);
 }
 
 // Мгновенно ставит камеру на Олли.
@@ -1567,7 +1930,16 @@ function GetCameraTarget(): [number, number]
 	const halfWidth = visibleWidth / 2;
 	const halfHeight = visibleHeight / 2;
 
-	const x = olly.x + olly.behaviors.Platform.vectorX * CAMERA_LOOK_AHEAD;
+	let x = olly.x + olly.behaviors.Platform.vectorX * CAMERA_LOOK_AHEAD;
+
+	// На арене босса фиксируем камеру у правого края, чтобы сцена/подиум
+	// на слое «Фон» (с параллаксом) стояли под боссом неподвижно.
+	if ((automaton && automatonPhase !== "sleep" && automatonPhase !== "dead")
+		|| (boss && bossPhase !== "sleep" && bossPhase !== "dead")
+		|| (shepherd && shepherdPhase !== "sleep" && shepherdPhase !== "dead")
+		|| (perfect && perfectPhase !== "sleep" && perfectPhase !== "dead"))
+		x = layout.width - halfWidth;
+
 	const y = olly.y - visibleHeight * CAMERA_HEIGHT_BIAS;
 	return [
 		Clamp(x, halfWidth, layout.width - halfWidth),
@@ -1590,10 +1962,16 @@ function CheckFellOutOfLevel(): void
 }
 
 // Олли вошёл в портал (или, если портала нет, дошёл до правого края) —
-// следующий уровень. Если на уровне есть босс — только когда он побеждён.
+// следующий уровень. Если на уровне есть босс — только когда он побеждён и
+// Олли подобрал выпавшее из него ядро-воспоминание (bossStruck в фазе dead =
+// ядро уже выпало, core === null = подобрано).
 function CheckLevelExit(): void
 {
-	const open = !boss || bossPhase === "dead";
+	const bearDone = !boss || (bossPhase === "dead" && bossStruck && core === null);
+	const automatonDone = !automaton || (automatonPhase === "dead" && automatonStruck && core === null);
+	const shepherdDone = !shepherd || (shepherdPhase === "dead" && shepherdStruck && core === null);
+	const perfectDone = !perfect || (perfectPhase === "dead" && perfectStruck && core === null);
+	const open = bearDone && automatonDone && shepherdDone && perfectDone;
 
 	UpdatePortal(open);
 
@@ -1610,13 +1988,13 @@ function CheckLevelExit(): void
 	else if (olly.x < runtime.layout.width - EXIT_MARGIN)
 		return;
 
-	const next = LEVELS.indexOf(runtime.layout.name) + 1;
-
-	if (next <= 0 || next >= LEVELS.length)
+	const idx = LEVELS.indexOf(runtime.layout.name);
+	if (idx < 0)
 		return;
 
+	const nextLayout = idx + 1 < LEVELS.length ? LEVELS[idx + 1] : LEVELS[0];
 	leavingLevel = true;
-	runtime.goToLayout(LEVELS[next]);
+	runtime.goToLayout(nextLayout);
 }
 
 // Разжигает портал, когда Олли рядом и выход открыт, и гасит, когда нет.
@@ -1648,6 +2026,1483 @@ function SetPortalPhase(phase: PortalPhase, time: number): void
 	portalPhase = phase;
 	portalTimeLeft = time;
 	portal?.setAnimation(phase, "beginning");
+}
+
+// Паутина, заряд дрона, мини-печь и босс старой мастерской (Автоматон-Печь)
+
+function ShootWeb(x: number, y: number, direction: 1 | -1): void
+{
+	const web = runtime.objects.Web.createInstance(GAME_LAYER, x, y);
+	web.setSize(WEB_WIDTH, WEB_HEIGHT);
+	web.setAnimation(direction > 0 ? "FlyR" : "FlyL", "beginning");
+	webStates.set(web.uid, { direction, life: WEB_LIFE });
+}
+
+function UpdateWebs(dt: number): void
+{
+	for (const web of runtime.objects.Web.getAllInstances())
+	{
+		const state = webStates.get(web.uid);
+
+		if (!state)
+			continue;
+
+		web.x += state.direction * WEB_SPEED * dt;
+		state.life -= dt;
+
+		let gone = state.life <= 0;
+
+		if (!gone && swing && swing.testOverlap(web))
+			gone = true;
+		else if (!gone && web.testOverlap(olly))
+		{
+			ApplyWebSlow();
+			gone = true;
+		}
+		else if (!gone && (runtime.collisions.testOverlapAny(web, runtime.objects.Ground.instances())
+			|| runtime.collisions.testOverlapAny(web, runtime.objects.Wall.instances())))
+			gone = true;
+
+		if (gone)
+		{
+			webStates.delete(web.uid);
+			web.destroy();
+		}
+	}
+}
+
+function ApplyWebSlow(): void
+{
+	webSlowLeft = WEB_HOLD;
+	olly.behaviors.Platform.maxSpeed = ollyMaxSpeed * WEB_SLOW;
+
+	if (!webOverlay)
+	{
+		webOverlay = runtime.objects.Web.createInstance(GAME_LAYER, olly.x, olly.y - OLLY_HITBOX_HEIGHT * 0.45);
+		webOverlay.setSize(24, 24);
+		webOverlay.setAnimation("Stuck", "beginning");
+	}
+}
+
+function UpdateWebSlow(dt: number): void
+{
+	if (webSlowLeft <= 0)
+		return;
+
+	webSlowLeft -= dt;
+
+	if (webOverlay)
+	{
+		webOverlay.x = olly.x;
+		webOverlay.y = olly.y - OLLY_HITBOX_HEIGHT * 0.45;
+		webOverlay.moveAdjacentToInstance(olly, true);
+	}
+
+	if (webSlowLeft <= 0)
+	{
+		olly.behaviors.Platform.maxSpeed = ollyMaxSpeed;
+		webOverlay?.destroy();
+		webOverlay = null;
+	}
+}
+
+function ShootDroneBolt(x: number, y: number): void
+{
+	const bolt = runtime.objects.DroneBolt.createInstance(GAME_LAYER, x, y);
+	bolt.setSize(BOLT_WIDTH, BOLT_HEIGHT);
+	bolt.setAnimation("Fly", "beginning");
+
+	const angle = Math.atan2(olly.y - OLLY_HITBOX_HEIGHT / 2 - y, olly.x - x);
+	bolt.angle = angle;
+	boltStates.set(bolt.uid, {
+		vx: Math.cos(angle) * BOLT_SPEED,
+		vy: Math.sin(angle) * BOLT_SPEED,
+		life: BOLT_LIFE,
+	});
+}
+
+function UpdateBolts(dt: number): void
+{
+	for (const bolt of runtime.objects.DroneBolt.getAllInstances())
+	{
+		const state = boltStates.get(bolt.uid);
+
+		if (!state)
+			continue;
+
+		bolt.x += state.vx * dt;
+		bolt.y += state.vy * dt;
+		state.life -= dt;
+
+		let gone = state.life <= 0;
+
+		if (!gone && swing && swing.testOverlap(bolt))
+			gone = true;
+		else if (!gone && bolt.testOverlap(olly))
+		{
+			HurtOlly(bolt.x);
+			gone = true;
+		}
+		else if (!gone && (runtime.collisions.testOverlapAny(bolt, runtime.objects.Ground.instances())
+			|| runtime.collisions.testOverlapAny(bolt, runtime.objects.Wall.instances())))
+			gone = true;
+
+		if (gone)
+		{
+			boltStates.delete(bolt.uid);
+			bolt.destroy();
+		}
+	}
+}
+
+function CollectFurnaces(): void
+{
+	for (const instance of runtime.objects.Furnace.instances())
+		furnaceStates.set(instance.uid, {
+			instance,
+			mode: "idle",
+			timeLeft: 0,
+			cooldownLeft: 0.4,
+		});
+}
+
+function DamageFurnacesInSwing(): void
+{
+	if (!swing)
+		return;
+
+	for (const state of furnaceStates.values())
+	{
+		const furnace = state.instance;
+
+		if (state.mode === "dying" || swingHitUids.has(furnace.uid) || !swing.testOverlap(furnace))
+			continue;
+
+		swingHitUids.add(furnace.uid);
+		furnace.instVars.health -= CurrentSwingDamage();
+
+		if (furnace.instVars.health > 0)
+		{
+			state.mode = "hurt";
+			state.timeLeft = FURNACE_HURT_TIME;
+			SetFurnaceAnimation(state, "beginning");
+		}
+		else
+		{
+			state.mode = "dying";
+			state.timeLeft = FURNACE_EXPLODE_TIME;
+			furnace.isCollisionEnabled = false;
+			SetFurnaceAnimation(state, "beginning");
+			DropPart(furnace.x, furnace.y);
+		}
+	}
+}
+
+function UpdateFurnaces(dt: number): void
+{
+	for (const state of furnaceStates.values())
+	{
+		const furnace = state.instance;
+		state.cooldownLeft = Math.max(0, state.cooldownLeft - dt);
+
+		switch (state.mode)
+		{
+			case "idle":
+				if (state.cooldownLeft <= 0
+					&& Math.abs(olly.x - furnace.x) <= FURNACE_SIGHT_X
+					&& Math.abs(olly.y - furnace.y) <= FURNACE_SIGHT_Y)
+				{
+					state.mode = "power";
+					state.timeLeft = FURNACE_POWER_TIME;
+					SetFurnaceAnimation(state, "beginning");
+					continue;
+				}
+				break;
+
+			case "power":
+				state.timeLeft -= dt;
+				if (state.timeLeft <= 0)
+				{
+					state.mode = "suck";
+					state.timeLeft = FURNACE_SUCK_TIME;
+					SetFurnaceAnimation(state, "beginning");
+					continue;
+				}
+				break;
+
+			case "suck":
+				state.timeLeft -= dt;
+				PullToward(furnace.x, furnace.y - 16, FURNACE_PULL, FURNACE_RANGE, dt);
+
+				if (furnace.testOverlap(olly))
+					HurtOlly(furnace.x);
+
+				if (state.timeLeft <= 0)
+				{
+					state.mode = "idle";
+					state.cooldownLeft = FURNACE_COOLDOWN;
+				}
+				break;
+
+			case "hurt":
+				state.timeLeft -= dt;
+				if (state.timeLeft <= 0)
+				{
+					state.mode = "idle";
+					state.cooldownLeft = 0.5;
+				}
+				break;
+
+			case "dying":
+				state.timeLeft -= dt;
+				if (state.timeLeft <= 0)
+				{
+					furnaceStates.delete(furnace.uid);
+					furnace.destroy();
+				}
+				continue;
+		}
+
+		SetFurnaceAnimation(state, "current-frame");
+	}
+}
+
+// Печь всегда смотрит туда же, куда смотрит Олли (по заданию дизайнера).
+function SetFurnaceAnimation(state: FurnaceState, from: "beginning" | "current-frame"): void
+{
+	const action = state.mode === "idle" ? "Idle"
+		: state.mode === "power" ? "Power"
+		: state.mode === "suck" ? "Suck"
+		: state.mode === "hurt" ? "Hurt"
+		: "Explode";
+	const name = action + (facing > 0 ? "R" : "L");
+	const furnace = state.instance;
+
+	if (from === "beginning")
+		furnace.setAnimation(name, "beginning");
+	else if (furnace.animationName !== name)
+	{
+		const sameAction = furnace.animationName.slice(0, -1) === action;
+		furnace.setAnimation(name, sameAction ? "current-frame" : "beginning");
+	}
+}
+
+// Притягивает Олли, наземных врагов, детали и снаряды к точке (cx, cy).
+function PullToward(cx: number, cy: number, pullSpeed: number, range: number, dt: number): void
+{
+	const dxOlly = cx - olly.x;
+
+	if (Math.abs(dxOlly) <= range && Math.abs(cy - (olly.y - OLLY_HITBOX_HEIGHT / 2)) <= 70)
+	{
+		const step = Math.min(Math.abs(dxOlly), pullSpeed * dt);
+		olly.x = Clamp(olly.x + Math.sign(dxOlly) * step, OLLY_HITBOX_WIDTH / 2,
+			runtime.layout.width - OLLY_HITBOX_WIDTH / 2);
+	}
+
+	for (const state of enemyStates.values())
+	{
+		if (state.mode === "dying" || state.kind.flying)
+			continue;
+
+		const enemy = state.instance;
+		const dx = cx - enemy.x;
+
+		if (Math.abs(dx) <= range && Math.abs(cy - enemy.y) <= 50)
+		{
+			const [left, right] = EnemyBounds(state);
+			enemy.x = Clamp(enemy.x + Math.sign(dx) * Math.min(Math.abs(dx), pullSpeed * 0.7 * dt), left, right);
+		}
+	}
+
+	SwallowLoose(cx, cy, pullSpeed * 1.4, range, dt);
+}
+
+function SwallowLoose(cx: number, cy: number, speed: number, range: number, dt: number): void
+{
+	for (const part of runtime.objects.Part.getAllInstances())
+	{
+		const dist = Math.hypot(cx - part.x, cy - part.y);
+		if (dist > range) continue;
+		if (dist < SWALLOW_DISTANCE)
+		{
+			partStates.delete(part.uid);
+			part.destroy();
+			continue;
+		}
+		part.x += ((cx - part.x) / dist) * speed * dt;
+		part.y += ((cy - part.y) / dist) * speed * dt;
+	}
+
+	for (const web of runtime.objects.Web.getAllInstances())
+	{
+		if (!webStates.has(web.uid)) continue;
+		if (Math.hypot(cx - web.x, cy - web.y) < SWALLOW_DISTANCE)
+		{
+			webStates.delete(web.uid);
+			web.destroy();
+		}
+	}
+
+	for (const bolt of runtime.objects.DroneBolt.getAllInstances())
+	{
+		if (Math.hypot(cx - bolt.x, cy - bolt.y) < SWALLOW_DISTANCE)
+		{
+			boltStates.delete(bolt.uid);
+			bolt.destroy();
+		}
+	}
+}
+
+function CollectAutomaton(): void
+{
+	automaton = runtime.objects.Automaton.getFirstInstance();
+
+	if (!automaton)
+		return;
+
+	const support = SupportBelow(automaton.x, automaton.y - BOSS_SNAP);
+	automatonFloorY = support ? support.y : automaton.y;
+	automaton.y = automatonFloorY;
+	automatonMaxHealth = automaton.instVars.health;
+	automatonFacing = -1;
+	SetAutomatonFrame("Idle", 0);
+}
+
+function SetAutomatonPhase(phase: AutomatonPhase): void
+{
+	automatonPhase = phase;
+	automatonTime = 0;
+	automatonStruck = false;
+
+	if (phase === "rest")
+		automatonHurtThisRest = false;
+}
+
+function SetAutomatonFrame(name: string, frame: number): void
+{
+	if (!automaton)
+		return;
+
+	const animation = automatonFacing > 0 ? name : name + "L";
+
+	if (automaton.animationName !== animation)
+		automaton.setAnimation(animation, "beginning");
+
+	if (automaton.animationFrame !== frame)
+		automaton.animationFrame = frame;
+}
+
+function UpdateAutomaton(dt: number): void
+{
+	if (!automaton)
+		return;
+
+	automatonTime += dt;
+
+	if (automaton.opacity < 1)
+		automaton.opacity = Math.min(1, automaton.opacity + dt * BOSS_FADE_BACK);
+
+	switch (automatonPhase)
+	{
+		case "sleep":
+			SetAutomatonFrame("Idle", Math.floor(automatonTime * AUTOMATON_IDLE_FPS) % 8);
+			if (olly.x > automaton.x - AUTOMATON_WAKE_DISTANCE)
+			{
+				automatonFacing = olly.x >= automaton.x ? 1 : -1;
+				SetAutomatonPhase("rest");
+			}
+			break;
+
+		case "rest":
+		{
+			automatonFacing = olly.x >= automaton.x ? 1 : -1;
+			SetAutomatonFrame("Idle", Math.floor(automatonTime * AUTOMATON_IDLE_FPS) % 8);
+			const restLen = automaton.instVars.health * 2 <= automatonMaxHealth
+				? AUTOMATON_REST_ENRAGED : AUTOMATON_REST;
+
+			if (automatonTime < restLen)
+				break;
+
+			if (Math.abs(olly.x - automaton.x) > AUTOMATON_CLOSE_RANGE)
+				SetAutomatonPhase("suck");
+			else
+			{
+				const roll = Math.random();
+				SetAutomatonPhase(roll < 0.36 ? "flame1" : roll < 0.72 ? "flame2" : "beam");
+			}
+			break;
+		}
+
+		case "flame1":
+		case "flame2":
+		{
+			const anim = automatonPhase === "flame1" ? "Flame1" : "Flame2";
+			const frame = FrameAt(AUTOMATON_FLAME_FRAMES, automatonTime);
+			if (frame < 0)
+			{
+				SetAutomatonPhase("rest");
+				break;
+			}
+			SetAutomatonFrame(anim, frame);
+			if (frame >= 1 && frame <= 4 && !automatonStruck)
+			{
+				const x0 = automatonFacing > 0 ? automaton.x : automaton.x - AUTOMATON_FLAME_REACH;
+				const x1 = automatonFacing > 0 ? automaton.x + AUTOMATON_FLAME_REACH : automaton.x;
+				if (OllyInBox(x0, automaton.y - AUTOMATON_FLAME_HEIGHT, x1, automaton.y - 6))
+				{
+					automatonStruck = true;
+					HurtOlly(automaton.x, BOSS_PUSH_X, BOSS_PUSH_Y);
+				}
+			}
+			break;
+		}
+
+		case "beam":
+		{
+			const frame = FrameAt(AUTOMATON_BEAM_FRAMES, automatonTime);
+			if (frame < 0)
+			{
+				SetAutomatonPhase("rest");
+				break;
+			}
+			SetAutomatonFrame("Beam", frame);
+			if (frame >= 3 && frame <= 6 && !automatonStruck)
+			{
+				const x0 = automatonFacing > 0 ? automaton.x : automaton.x - AUTOMATON_BEAM_REACH;
+				const x1 = automatonFacing > 0 ? automaton.x + AUTOMATON_BEAM_REACH : automaton.x;
+				if (OllyInBox(x0, automaton.y - AUTOMATON_BEAM_HEIGHT, x1, automaton.y - 4))
+				{
+					automatonStruck = true;
+					HurtOlly(automaton.x, BOSS_PUSH_X * 1.5, BOSS_PUSH_Y * 1.2, 2);
+				}
+			}
+			break;
+		}
+
+		case "suck":
+		{
+			const frame = FrameAt(AUTOMATON_SUCK_FRAMES, automatonTime);
+			if (frame < 0)
+			{
+				SetAutomatonPhase("rest");
+				break;
+			}
+			SetAutomatonFrame("Suck", frame);
+			if (frame >= 2 && frame <= 5)
+			{
+				PullToward(automaton.x, automaton.y - 28, AUTOMATON_SUCK_PULL, AUTOMATON_SUCK_RANGE, dt);
+				if (!automatonStruck && Math.abs(olly.x - automaton.x) < AUTOMATON_VORTEX_HIT
+					&& Math.abs(olly.y - automaton.y) < 34)
+				{
+					automatonStruck = true;
+					HurtOlly(automaton.x, BOSS_PUSH_X, BOSS_PUSH_Y);
+				}
+			}
+			break;
+		}
+
+		case "hurt":
+		{
+			const frame = FrameAt(AUTOMATON_HURT_FRAMES, automatonTime);
+			if (frame < 0)
+				SetAutomatonPhase("rest");
+			else
+				SetAutomatonFrame("Hurt", frame);
+			break;
+		}
+
+		case "dead":
+		{
+			const frame = FrameAt(AUTOMATON_DIE_FRAMES, automatonTime);
+			SetAutomatonFrame("Die", frame < 0 ? AUTOMATON_DIE_FRAMES.length - 1 : frame);
+			if (frame < 0 && !automatonStruck)
+			{
+				automatonStruck = true;
+				coreBaseY = automatonFloorY - CORE_HOVER;
+				core = runtime.objects.Core.createInstance(GAME_LAYER,
+					automaton.x - automatonFacing * 14, coreBaseY);
+				core.setSize(26, 26);
+				core.setAnimation("Furnace", "beginning");
+			}
+			break;
+		}
+	}
+}
+
+function DamageAutomatonInSwing(): void
+{
+	if (!automaton || !swing || automatonPhase === "sleep" || automatonPhase === "dead")
+		return;
+
+	if (swingHitUids.has(automaton.uid) || !swing.testOverlap(automaton))
+		return;
+
+	swingHitUids.add(automaton.uid);
+	automaton.instVars.health -= CurrentSwingDamage();
+	automaton.opacity = BOSS_HIT_OPACITY;
+
+	if (automaton.instVars.health <= 0)
+	{
+		automaton.opacity = 1;
+		SetAutomatonPhase("dead");
+		return;
+	}
+
+	if (automatonPhase === "rest" && !automatonHurtThisRest)
+	{
+		automatonHurtThisRest = true;
+		SetAutomatonPhase("hurt");
+	}
+}
+
+function UpdateScorch(dt: number): void
+{
+	if (upgradeGlowLeft > 0)
+	{
+		upgradeGlowLeft = Math.max(0, upgradeGlowLeft - dt);
+		const g = upgradeGlowLeft / 0.55;
+		olly.colorRgb = [1, 1 - 0.12 * g, 1 - 0.45 * g];
+		return;
+	}
+
+	if (scorchLeft <= 0)
+		return;
+
+	scorchLeft = Math.max(0, scorchLeft - dt);
+	const k = scorchLeft / SCORCH_TIME;
+	olly.colorRgb = [1 - 0.45 * k, 1 - 0.55 * k, 1 - 0.6 * k];
+}
+
+// Локация 3 («Двор») и Локация 4 («Новая мастерская»): враги, снаряды и боссы
+
+type Loc34MeleeInstance = InstanceType.Mutt | InstanceType.Dachshund | InstanceType.Crow;
+type Loc34RangedInstance = InstanceType.Tank | InstanceType.Jet;
+
+interface Loc34EnemyState
+{
+	readonly instance: Loc34MeleeInstance | Loc34RangedInstance | InstanceType.Turret;
+	readonly kind: "mutt" | "dachshund" | "crow" | "tank" | "jet" | "turret";
+	readonly left: number;
+	readonly right: number;
+	readonly baseSpeed: number;
+	readonly startY: number;
+	mode: EnemyMode;
+	direction: 1 | -1;
+	timeLeft: number;
+	cooldownLeft: number;
+	hitDone: boolean;
+	readonly bobShift: number;
+}
+
+interface HomingProjectileState
+{
+	vx: number;
+	vy: number;
+	life: number;
+	readonly homing: number;
+	readonly speed: number;
+	readonly damage: number;
+}
+
+const loc34Enemies = new Map<number, Loc34EnemyState>();
+const tankBoltStates = new Map<number, HomingProjectileState>();
+const jetBombStates = new Map<number, HomingProjectileState>();
+const turretBoltStates = new Map<number, HomingProjectileState>();
+const darkOrbStates = new Map<number, HomingProjectileState>();
+
+// Босс 3-й локации: Механическая овчарка (Shepherd)
+type ShepherdPhase = "sleep" | "rest" | "run" | "claw" | "leap" | "hurt" | "dead";
+const SHEPHERD_IDLE_FPS = 7;
+const SHEPHERD_RUN_FPS = 12;
+const SHEPHERD_WAKE_DISTANCE = 225;
+const SHEPHERD_ROAM = 135;
+const SHEPHERD_REST = 0.85;
+const SHEPHERD_REST_ENRAGED = 0.48;
+const SHEPHERD_RUN_SPEED = 165;
+const SHEPHERD_CLAW_FRAMES = [0.10, 0.09, 0.09, 0.10, 0.12, 0.16];
+const SHEPHERD_LEAP_FRAMES = [0.10, 0.10, 0.12, 0.12, 0.12, 0.14, 0.20];
+const SHEPHERD_HURT_FRAMES = [0.10, 0.14];
+const SHEPHERD_DIE_FRAMES = [0.16, 0.16, 0.16, 0.16, 0.18, 0.24];
+const SHEPHERD_CLAW_RANGE = 68;
+const SHEPHERD_SHOCK_RADIUS = 95;
+
+let shepherd: InstanceType.Shepherd | null = null;
+let shepherdPhase: ShepherdPhase = "sleep";
+let shepherdTime = 0;
+let shepherdFacing: 1 | -1 = -1;
+let shepherdFloorY = 0;
+let shepherdLeft = 0;
+let shepherdRight = 0;
+let shepherdVX = 0;
+let shepherdVY = 0;
+let shepherdAirborne = false;
+let shepherdStruck = false;
+let shepherdHurtThisRest = false;
+let shepherdMaxHealth = 1;
+
+// Финальный босс 4-й локации: «Совершенный» (Perfect)
+type PerfectPhase = "sleep" | "rest" | "cast" | "aura" | "barrage" | "dead";
+const PERFECT_IDLE_FPS = 6;
+const PERFECT_WAKE_DISTANCE = 235;
+const PERFECT_REST = 1.0;
+const PERFECT_REST_ENRAGED = 0.58;
+const PERFECT_CAST_FRAMES = [0.12, 0.12, 0.12, 0.14, 0.18];
+const PERFECT_AURA_FRAMES = [0.14, 0.14, 0.14, 0.14, 0.18, 0.28];
+const PERFECT_BARRAGE_FRAMES = [0.14, 0.14, 0.16, 0.18, 0.18, 0.24];
+const PERFECT_DIE_FRAMES = [0.18, 0.18, 0.18, 0.20, 0.20, 0.22, 0.28];
+
+let perfect: InstanceType.Perfect | null = null;
+let perfectPhase: PerfectPhase = "sleep";
+let perfectTime = 0;
+let perfectFacing: 1 | -1 = -1;
+let perfectFloorY = 0;
+let perfectStruck = false;
+let perfectMaxHealth = 1;
+
+function CollectLoc34(): void
+{
+	loc34Enemies.clear();
+	tankBoltStates.clear();
+	jetBombStates.clear();
+	turretBoltStates.clear();
+	darkOrbStates.clear();
+
+	const addPatrol = (
+		list: Iterable<InstanceType.Tank | InstanceType.Jet>,
+		kind: "tank" | "jet",
+		fallbackSpeed: number
+	): void =>
+	{
+		for (const inst of list)
+		{
+			const pl = inst.instVars.PatrolLeft || (inst.x - 80);
+			const pr = inst.instVars.PatrolRight || (inst.x + 80);
+			loc34Enemies.set(inst.uid, {
+				instance: inst as any,
+				kind,
+				left: Math.min(pl, pr),
+				right: Math.max(pl, pr),
+				baseSpeed: inst.instVars.Speed || fallbackSpeed,
+				startY: inst.y,
+				mode: "patrol",
+				direction: -1,
+				timeLeft: 0,
+				cooldownLeft: 0.4,
+				hitDone: false,
+				bobShift: Math.random() * Math.PI * 2,
+			});
+		}
+	};
+
+	const addYard = (
+		list: Iterable<InstanceType.Mutt | InstanceType.Dachshund | InstanceType.Crow>,
+		kind: "mutt" | "dachshund" | "crow",
+		speed: number
+	): void =>
+	{
+		for (const inst of list)
+		{
+			const r = inst.instVars.patrolRange || 100;
+			loc34Enemies.set(inst.uid, {
+				instance: inst as any,
+				kind,
+				left: inst.x - r,
+				right: inst.x + r,
+				baseSpeed: speed,
+				startY: inst.y,
+				mode: "patrol",
+				direction: -1,
+				timeLeft: 0,
+				cooldownLeft: 0.4,
+				hitDone: false,
+				bobShift: Math.random() * Math.PI * 2,
+			});
+		}
+	};
+
+	addYard(runtime.objects.Mutt.instances(), "mutt", 55);
+	addYard(runtime.objects.Dachshund.instances(), "dachshund", 48);
+	addYard(runtime.objects.Crow.instances(), "crow", 60);
+	addPatrol(runtime.objects.Tank.instances(), "tank", 28);
+	addPatrol(runtime.objects.Jet.instances(), "jet", 68);
+
+	for (const turret of runtime.objects.Turret.instances())
+	{
+		loc34Enemies.set(turret.uid, {
+			instance: turret,
+			kind: "turret",
+			left: turret.x,
+			right: turret.x,
+			baseSpeed: 0,
+			startY: turret.y,
+			mode: "patrol",
+			direction: -1,
+			timeLeft: 0,
+			cooldownLeft: 0.6,
+			hitDone: false,
+			bobShift: 0,
+		});
+	}
+
+	shepherd = runtime.objects.Shepherd.getFirstInstance();
+	shepherdPhase = "sleep";
+	shepherdTime = 0;
+	shepherdFacing = -1;
+	shepherdVX = shepherdVY = 0;
+	shepherdAirborne = false;
+	shepherdStruck = false;
+	shepherdHurtThisRest = false;
+	if (shepherd)
+	{
+		const sup = SupportBelow(shepherd.x, shepherd.y - BOSS_SNAP);
+		shepherdFloorY = sup ? sup.y : shepherd.y;
+		shepherd.y = shepherdFloorY;
+		shepherdLeft = Math.max(sup ? sup.x + 40 : 0, shepherd.x - SHEPHERD_ROAM);
+		shepherdRight = Math.min(sup ? sup.x + sup.width - 40 : runtime.layout.width, shepherd.x + SHEPHERD_ROAM);
+		shepherdMaxHealth = shepherd.instVars.health || 14;
+		SetShepherdFrame("Idle", 0);
+	}
+
+	perfect = runtime.objects.Perfect.getFirstInstance();
+	perfectPhase = "sleep";
+	perfectTime = 0;
+	perfectFacing = -1;
+	perfectStruck = false;
+	if (perfect)
+	{
+		const sup = SupportBelow(perfect.x, perfect.y - BOSS_SNAP);
+		perfectFloorY = sup ? sup.y : perfect.y;
+		perfect.y = perfectFloorY;
+		perfectMaxHealth = perfect.instVars.Health || 20;
+		SetPerfectFrame("Idle", 0);
+	}
+}
+
+function DamageLoc34InSwing(): void
+{
+	if (!swing)
+		return;
+
+	const dmg = CurrentSwingDamage();
+
+	for (const st of loc34Enemies.values())
+	{
+		const e = st.instance;
+		if (st.mode === "dying" || swingHitUids.has(e.uid) || !swing.testOverlap(e))
+			continue;
+
+		swingHitUids.add(e.uid);
+		const isYard = st.kind === "mutt" || st.kind === "dachshund" || st.kind === "crow";
+		const vars = e.instVars as Record<string, number>;
+		const key = isYard ? "health" : "Health";
+		vars[key] = (vars[key] || 1) - dmg;
+		const hpLeft = vars[key];
+
+		if (hpLeft > 0)
+		{
+			if (st.kind === "mutt" || st.kind === "dachshund" || st.kind === "crow")
+			{
+				e.x = Clamp(e.x + facing * SWING_KNOCKBACK, st.left, st.right);
+				st.mode = "hurt";
+				st.timeLeft = 0.28;
+				st.direction = facing > 0 ? -1 : 1;
+				SetLoc34Anim(st, "beginning");
+			}
+			else
+			{
+				e.opacity = 0.5;
+			}
+		}
+		else
+		{
+			st.mode = "dying";
+			st.timeLeft = 0.55;
+			e.opacity = 1;
+			e.isCollisionEnabled = false;
+			e.setAnimation("Explode", "beginning");
+			const flying = st.kind === "crow" || st.kind === "jet";
+			DropPart(e.x, flying ? FloorBelow(e.x, e.y) : e.y);
+		}
+	}
+
+	if (shepherd && shepherdPhase !== "sleep" && shepherdPhase !== "dead"
+		&& !swingHitUids.has(shepherd.uid) && swing.testOverlap(shepherd))
+	{
+		swingHitUids.add(shepherd.uid);
+		shepherd.instVars.health = (shepherd.instVars.health || 1) - dmg;
+		shepherd.opacity = BOSS_HIT_OPACITY;
+
+		if (shepherd.instVars.health <= 0)
+		{
+			shepherd.opacity = 1;
+			shepherdAirborne = false;
+			shepherd.y = shepherdFloorY;
+			SetShepherdPhase("dead");
+		}
+		else if (shepherdPhase === "rest" && !shepherdHurtThisRest)
+		{
+			shepherdHurtThisRest = true;
+			SetShepherdPhase("hurt");
+		}
+	}
+
+	if (perfect && perfectPhase !== "sleep" && perfectPhase !== "dead"
+		&& !swingHitUids.has(perfect.uid) && swing.testOverlap(perfect))
+	{
+		swingHitUids.add(perfect.uid);
+		perfect.instVars.Health = (perfect.instVars.Health || 1) - dmg;
+		perfect.opacity = BOSS_HIT_OPACITY;
+
+		if (perfect.instVars.Health <= 0)
+		{
+			perfect.opacity = 1;
+			SetPerfectPhase("dead");
+		}
+	}
+}
+
+function SetLoc34Anim(st: Loc34EnemyState, from: "beginning" | "current-frame"): void
+{
+	const e = st.instance;
+	let action: string;
+	if (st.kind === "turret")
+		action = st.mode === "attack" ? "Attack" : "Idle";
+	else if (st.kind === "tank" || st.kind === "jet")
+		action = st.mode === "attack" ? "Attack" : "Run";
+	else
+		action = st.mode === "patrol" ? "Run"
+			: st.mode === "dash" ? "Dash"
+			: st.mode === "attack" ? "Attack"
+			: "Hurt";
+
+	const name = action + (st.direction > 0 ? "R" : "L");
+	if (from === "beginning")
+		e.setAnimation(name, "beginning");
+	else if (e.animationName !== name)
+	{
+		const same = e.animationName.slice(0, -1) === action;
+		e.setAnimation(name, same ? "current-frame" : "beginning");
+	}
+}
+
+function UpdateLoc34(dt: number): void
+{
+	for (const st of loc34Enemies.values())
+	{
+		const e = st.instance;
+		st.cooldownLeft = Math.max(0, st.cooldownLeft - dt);
+		if (e.opacity < 1)
+			e.opacity = Math.min(1, e.opacity + dt * 2.5);
+
+		if (st.mode === "dying")
+		{
+			st.timeLeft -= dt;
+			if (st.timeLeft <= 0)
+			{
+				loc34Enemies.delete(e.uid);
+				e.destroy();
+			}
+			continue;
+		}
+
+		if (st.mode === "hurt")
+		{
+			st.timeLeft -= dt;
+			if (st.timeLeft <= 0)
+			{
+				st.mode = "patrol";
+				st.cooldownLeft = 0.45;
+			}
+			continue;
+		}
+
+		const dx = olly.x - e.x;
+		const adx = Math.abs(dx);
+		const ady = Math.abs(olly.y - e.y);
+
+		if (st.kind === "turret")
+		{
+			st.direction = dx >= 0 ? 1 : -1;
+			if (st.mode === "attack")
+			{
+				st.timeLeft -= dt;
+				if (!st.hitDone && st.timeLeft <= 0.28)
+				{
+					st.hitDone = true;
+					SpawnLoc34Projectile("turret", e.x + st.direction * 18, e.y - 24, st.direction, 0);
+				}
+				if (st.timeLeft <= 0)
+				{
+					st.mode = "patrol";
+					st.cooldownLeft = 1.15;
+				}
+			}
+			else if (st.cooldownLeft <= 0 && adx <= 215 && ady <= 70)
+			{
+				st.mode = "attack";
+				st.timeLeft = 0.58;
+				st.hitDone = false;
+				SetLoc34Anim(st, "beginning");
+				continue;
+			}
+			SetLoc34Anim(st, "current-frame");
+			if (e.testOverlap(olly))
+				HurtOlly(e.x);
+			continue;
+		}
+
+		if (st.kind === "tank")
+		{
+			if (st.mode === "attack")
+			{
+				st.timeLeft -= dt;
+				if (!st.hitDone && st.timeLeft <= 0.35)
+				{
+					st.hitDone = true;
+					SpawnLoc34Projectile("tank", e.x + st.direction * 22, e.y - 20, st.direction, 0);
+				}
+				if (st.timeLeft <= 0)
+				{
+					st.mode = "patrol";
+					st.cooldownLeft = 1.6;
+				}
+			}
+			else if (st.cooldownLeft <= 0 && adx <= 200 && ady <= 55)
+			{
+				st.direction = dx >= 0 ? 1 : -1;
+				st.mode = "attack";
+				st.timeLeft = 0.70;
+				st.hitDone = false;
+				SetLoc34Anim(st, "beginning");
+				continue;
+			}
+			else
+			{
+				e.x += st.direction * st.baseSpeed * dt;
+				if (e.x <= st.left) { e.x = st.left; st.direction = 1; }
+				else if (e.x >= st.right) { e.x = st.right; st.direction = -1; }
+			}
+			SetLoc34Anim(st, "current-frame");
+			if (e.testOverlap(olly))
+				HurtOlly(e.x);
+			continue;
+		}
+
+		if (st.kind === "jet")
+		{
+			e.x += st.direction * st.baseSpeed * dt;
+			if (e.x <= st.left) { e.x = st.left; st.direction = 1; }
+			else if (e.x >= st.right) { e.x = st.right; st.direction = -1; }
+			e.y = st.startY + Math.sin(runtime.gameTime * 2.5 + st.bobShift) * 4;
+
+			if (st.mode === "attack")
+			{
+				st.timeLeft -= dt;
+				if (!st.hitDone && st.timeLeft <= 0.32)
+				{
+					st.hitDone = true;
+					SpawnLoc34Projectile("jet", e.x, e.y + 12, st.direction * 0.3, 1);
+				}
+				if (st.timeLeft <= 0)
+				{
+					st.mode = "patrol";
+					st.cooldownLeft = 1.9;
+				}
+			}
+			else if (st.cooldownLeft <= 0 && adx <= 135 && olly.y > e.y)
+			{
+				st.mode = "attack";
+				st.timeLeft = 0.70;
+				st.hitDone = false;
+				SetLoc34Anim(st, "beginning");
+				continue;
+			}
+			SetLoc34Anim(st, "current-frame");
+			if (e.testOverlap(olly))
+				HurtOlly(e.x);
+			continue;
+		}
+
+		// Mutt, Dachshund, Crow
+		const flying = st.kind === "crow";
+		const sightX = st.kind === "crow" ? 160 : st.kind === "mutt" ? 150 : 135;
+		const sightY = flying ? 130 : 38;
+		const dashSpeed = st.kind === "dachshund" ? 140 : st.kind === "mutt" ? 128 : 112;
+		const atkRange = st.kind === "crow" ? 28 : 30;
+
+		if (st.mode === "attack")
+		{
+			st.timeLeft -= dt;
+			if (!st.hitDone && st.timeLeft <= 0.25)
+			{
+				st.hitDone = true;
+				if (adx <= atkRange + 14 && ady <= 34)
+					HurtOlly(e.x, ATTACK_PUSH_X, ATTACK_PUSH_Y);
+			}
+			if (st.timeLeft <= 0)
+			{
+				st.mode = "patrol";
+				st.cooldownLeft = 0.85;
+			}
+		}
+		else if (st.mode === "dash")
+		{
+			st.direction = dx >= 0 ? 1 : -1;
+			e.x = Clamp(e.x + st.direction * dashSpeed * dt, st.left, st.right);
+			if (flying)
+			{
+				const targetY = olly.y - OLLY_HITBOX_HEIGHT * 0.6;
+				e.y += Clamp(targetY - e.y, -95 * dt, 95 * dt);
+			}
+			if (adx <= atkRange && ady <= 34 && st.cooldownLeft <= 0)
+			{
+				st.mode = "attack";
+				st.timeLeft = 0.50;
+				st.hitDone = false;
+				SetLoc34Anim(st, "beginning");
+				continue;
+			}
+			else if (adx > sightX * 1.35 || ady > sightY * 1.35)
+				st.mode = "patrol";
+		}
+		else
+		{
+			e.x += st.direction * st.baseSpeed * dt;
+			if (e.x <= st.left) { e.x = st.left; st.direction = 1; }
+			else if (e.x >= st.right) { e.x = st.right; st.direction = -1; }
+			if (flying)
+			{
+				const bobY = st.startY + Math.sin(runtime.gameTime * 3 + st.bobShift) * 4;
+				e.y += Clamp(bobY - e.y, -55 * dt, 55 * dt);
+			}
+			if (st.cooldownLeft <= 0 && adx <= sightX && ady <= sightY)
+				st.mode = "dash";
+		}
+
+		SetLoc34Anim(st, "current-frame");
+		if (e.testOverlap(olly))
+			HurtOlly(e.x);
+	}
+
+	UpdateLoc34Projectiles(dt);
+	UpdateShepherd(dt);
+	UpdatePerfect(dt);
+}
+
+function SpawnLoc34Projectile(
+	kind: "tank" | "jet" | "turret" | "orb",
+	x: number, y: number, dirX: number, dirY: number
+): void
+{
+	if (kind === "tank")
+	{
+		const p = runtime.objects.TankBolt.createInstance(GAME_LAYER, x, y);
+		p.setSize(26.5, 15.6);
+		p.setAnimation(dirX >= 0 ? "FlyR" : "FlyL", "beginning");
+		tankBoltStates.set(p.uid, { vx: dirX * 195, vy: 0, life: 2.2, homing: 0, speed: 195, damage: 1 });
+	}
+	else if (kind === "jet")
+	{
+		const p = runtime.objects.JetBomb.createInstance(GAME_LAYER, x, y);
+		p.setSize(21.8, 10.2);
+		p.setAnimation("Default", "beginning");
+		const a = Math.atan2(olly.y - OLLY_HITBOX_HEIGHT * 0.5 - y, olly.x - x);
+		p.angle = a;
+		jetBombStates.set(p.uid, {
+			vx: Math.cos(a) * 105, vy: Math.sin(a) * 105,
+			life: 3.0, homing: 2.4, speed: 115, damage: 1,
+		});
+	}
+	else if (kind === "turret")
+	{
+		const p = runtime.objects.TurretBolt.createInstance(GAME_LAYER, x, y);
+		p.setSize(10.9, 7.5);
+		p.setAnimation("Default", "beginning");
+		turretBoltStates.set(p.uid, { vx: dirX * 235, vy: 0, life: 1.8, homing: 0, speed: 235, damage: 1 });
+	}
+	else
+	{
+		const p = runtime.objects.DarkOrb.createInstance(GAME_LAYER, x, y);
+		p.setSize(24, 14);
+		p.setAnimation("Default", "beginning");
+		const len = Math.hypot(dirX, dirY) || 1;
+		const spd = 135;
+		darkOrbStates.set(p.uid, {
+			vx: (dirX / len) * spd, vy: (dirY / len) * spd,
+			life: 3.4, homing: 1.7, speed: spd, damage: 1,
+		});
+	}
+}
+
+function UpdateProjectileGroup(
+	instances: ISpriteInstance[],
+	states: Map<number, HomingProjectileState>,
+	dt: number
+): void
+{
+	for (const p of instances)
+	{
+		const st = states.get(p.uid);
+		if (!st) continue;
+
+		if (st.homing > 0)
+		{
+			const desired = Math.atan2(olly.y - OLLY_HITBOX_HEIGHT * 0.5 - p.y, olly.x - p.x);
+			const cur = Math.atan2(st.vy, st.vx);
+			let diff = desired - cur;
+			while (diff > Math.PI) diff -= Math.PI * 2;
+			while (diff < -Math.PI) diff += Math.PI * 2;
+			const next = cur + Clamp(diff, -st.homing * dt, st.homing * dt);
+			st.vx = Math.cos(next) * st.speed;
+			st.vy = Math.sin(next) * st.speed;
+			p.angle = next;
+		}
+
+		p.x += st.vx * dt;
+		p.y += st.vy * dt;
+		st.life -= dt;
+
+		let gone = st.life <= 0;
+		if (!gone && swing && swing.testOverlap(p))
+			gone = true;
+		else if (!gone && p.testOverlap(olly))
+		{
+			HurtOlly(p.x, CONTACT_PUSH_X, CONTACT_PUSH_Y, st.damage);
+			gone = true;
+		}
+		else if (!gone && (runtime.collisions.testOverlapAny(p, runtime.objects.Ground.instances())
+			|| runtime.collisions.testOverlapAny(p, runtime.objects.Wall.instances())))
+			gone = true;
+
+		if (gone)
+		{
+			states.delete(p.uid);
+			p.destroy();
+		}
+	}
+}
+
+function UpdateLoc34Projectiles(dt: number): void
+{
+	UpdateProjectileGroup(runtime.objects.TankBolt.getAllInstances(), tankBoltStates, dt);
+	UpdateProjectileGroup(runtime.objects.JetBomb.getAllInstances(), jetBombStates, dt);
+	UpdateProjectileGroup(runtime.objects.TurretBolt.getAllInstances(), turretBoltStates, dt);
+	UpdateProjectileGroup(runtime.objects.DarkOrb.getAllInstances(), darkOrbStates, dt);
+}
+
+// Босс 3-й локации: Механическая овчарка
+
+function SetShepherdPhase(phase: ShepherdPhase): void
+{
+	shepherdPhase = phase;
+	shepherdTime = 0;
+	shepherdStruck = false;
+	if (phase === "rest")
+		shepherdHurtThisRest = false;
+}
+
+function SetShepherdFrame(name: string, frame: number): void
+{
+	if (!shepherd) return;
+	const anim = shepherdFacing > 0 ? name : name + "L";
+	if (shepherd.animationName !== anim)
+		shepherd.setAnimation(anim, "beginning");
+	if (shepherd.animationFrame !== frame)
+		shepherd.animationFrame = frame;
+}
+
+function UpdateShepherd(dt: number): void
+{
+	if (!shepherd) return;
+	shepherdTime += dt;
+	if (shepherd.opacity < 1)
+		shepherd.opacity = Math.min(1, shepherd.opacity + dt * BOSS_FADE_BACK);
+
+	switch (shepherdPhase)
+	{
+		case "sleep":
+			SetShepherdFrame("Idle", Math.floor(shepherdTime * SHEPHERD_IDLE_FPS) % 7);
+			if (olly.x > shepherd.x - SHEPHERD_WAKE_DISTANCE)
+			{
+				shepherdFacing = olly.x >= shepherd.x ? 1 : -1;
+				SetShepherdPhase("rest");
+			}
+			break;
+
+		case "rest":
+		{
+			shepherdFacing = olly.x >= shepherd.x ? 1 : -1;
+			SetShepherdFrame("Idle", Math.floor(shepherdTime * SHEPHERD_IDLE_FPS) % 7);
+			const restLen = shepherd.instVars.health * 2 <= shepherdMaxHealth
+				? SHEPHERD_REST_ENRAGED : SHEPHERD_REST;
+			if (shepherdTime < restLen)
+				break;
+
+			if (Math.abs(olly.x - shepherd.x) <= SHEPHERD_CLAW_RANGE)
+				SetShepherdPhase("claw");
+			else if (Math.random() < 0.52)
+				SetShepherdPhase("run");
+			else
+			{
+				SetShepherdPhase("leap");
+				shepherdAirborne = true;
+				shepherdVY = -340;
+				const airT = (2 * 340) / BOSS_GRAVITY;
+				shepherdVX = Clamp((olly.x - shepherd.x) / airT, -210, 210);
+			}
+			break;
+		}
+
+		case "run":
+		{
+			shepherdFacing = olly.x >= shepherd.x ? 1 : -1;
+			SetShepherdFrame("Run", Math.floor(shepherdTime * SHEPHERD_RUN_FPS) % 7);
+			shepherd.x = Clamp(shepherd.x + shepherdFacing * SHEPHERD_RUN_SPEED * dt, shepherdLeft, shepherdRight);
+			if (Math.abs(olly.x - shepherd.x) <= SHEPHERD_CLAW_RANGE || shepherdTime >= 0.95)
+				SetShepherdPhase("claw");
+			break;
+		}
+
+		case "claw":
+		{
+			const frame = FrameAt(SHEPHERD_CLAW_FRAMES, shepherdTime);
+			if (frame < 0) { SetShepherdPhase("rest"); break; }
+			SetShepherdFrame("Claw", frame);
+			if (frame >= 1 && frame <= 3)
+				shepherd.x = Clamp(shepherd.x + shepherdFacing * 135 * dt, shepherdLeft, shepherdRight);
+			if (frame >= 2 && frame <= 4 && !shepherdStruck)
+			{
+				const x0 = shepherdFacing > 0 ? shepherd.x : shepherd.x - 56;
+				const x1 = shepherdFacing > 0 ? shepherd.x + 56 : shepherd.x;
+				if (OllyInBox(x0, shepherd.y - 44, x1, shepherd.y))
+				{
+					shepherdStruck = true;
+					HurtOlly(shepherd.x, BOSS_PUSH_X, BOSS_PUSH_Y);
+				}
+			}
+			break;
+		}
+
+		case "leap":
+		{
+			if (shepherdAirborne)
+			{
+				shepherdVY += BOSS_GRAVITY * dt;
+				shepherd.x = Clamp(shepherd.x + shepherdVX * dt, shepherdLeft, shepherdRight);
+				shepherd.y += shepherdVY * dt;
+				SetShepherdFrame("Leap", shepherdVY < 0 ? 2 : 4);
+				if (shepherd.y >= shepherdFloorY)
+				{
+					shepherd.y = shepherdFloorY;
+					shepherdAirborne = false;
+					shepherdTime = 0;
+					// Ударная волна по земле
+					TriggerShake(4.5, 0.20);
+					if (olly.behaviors.Platform.isOnFloor
+						&& Math.abs(olly.x - shepherd.x) <= SHEPHERD_SHOCK_RADIUS
+						&& Math.abs(olly.y - shepherdFloorY) <= 22)
+						HurtOlly(shepherd.x, BOSS_PUSH_X * 1.25, BOSS_PUSH_Y * 1.1, 2);
+				}
+			}
+			else
+			{
+				const frame = FrameAt(SHEPHERD_LEAP_FRAMES.slice(5), shepherdTime);
+				if (frame < 0)
+					SetShepherdPhase("rest");
+				else
+					SetShepherdFrame("Leap", 5 + frame);
+			}
+			break;
+		}
+
+		case "hurt":
+		{
+			const frame = FrameAt(SHEPHERD_HURT_FRAMES, shepherdTime);
+			if (frame < 0) SetShepherdPhase("rest");
+			else SetShepherdFrame("Hurt", frame);
+			break;
+		}
+
+		case "dead":
+		{
+			const frame = FrameAt(SHEPHERD_DIE_FRAMES, shepherdTime);
+			SetShepherdFrame("Die", frame < 0 ? SHEPHERD_DIE_FRAMES.length - 1 : frame);
+			if (frame < 0 && !shepherdStruck)
+			{
+				shepherdStruck = true;
+				coreBaseY = shepherdFloorY - CORE_HOVER;
+				core = runtime.objects.Core.createInstance(GAME_LAYER, shepherd.x, coreBaseY);
+				core.setSize(24, 24);
+				core.setAnimation("Default", "beginning");
+			}
+			break;
+		}
+	}
+
+	if ((shepherdPhase === "run" || shepherdPhase === "claw" || shepherdPhase === "leap")
+		&& shepherd.testOverlap(olly))
+		HurtOlly(shepherd.x, BOSS_PUSH_X, BOSS_PUSH_Y);
+}
+
+// Финальный босс 4-й локации: «Совершенный» (Perfect)
+
+function SetPerfectPhase(phase: PerfectPhase): void
+{
+	perfectPhase = phase;
+	perfectTime = 0;
+	perfectStruck = false;
+}
+
+function SetPerfectFrame(name: string, frame: number): void
+{
+	if (!perfect) return;
+	const anim = perfectFacing > 0 ? name : name + "L";
+	if (perfect.animationName !== anim)
+		perfect.setAnimation(anim, "beginning");
+	if (perfect.animationFrame !== frame)
+		perfect.animationFrame = frame;
+}
+
+function UpdatePerfect(dt: number): void
+{
+	if (!perfect) return;
+	perfectTime += dt;
+	if (perfect.opacity < 1)
+		perfect.opacity = Math.min(1, perfect.opacity + dt * BOSS_FADE_BACK);
+
+	switch (perfectPhase)
+	{
+		case "sleep":
+			SetPerfectFrame("Idle", Math.floor(perfectTime * PERFECT_IDLE_FPS) % 7);
+			if (olly.x > perfect.x - PERFECT_WAKE_DISTANCE)
+			{
+				perfectFacing = olly.x >= perfect.x ? 1 : -1;
+				SetPerfectPhase("rest");
+			}
+			break;
+
+		case "rest":
+		{
+			perfectFacing = olly.x >= perfect.x ? 1 : -1;
+			SetPerfectFrame("Idle", Math.floor(perfectTime * PERFECT_IDLE_FPS) % 7);
+			const restLen = perfect.instVars.Health * 2 <= perfectMaxHealth
+				? PERFECT_REST_ENRAGED : PERFECT_REST;
+			if (perfectTime < restLen)
+				break;
+
+			const roll = Math.random();
+			SetPerfectPhase(roll < 0.40 ? "cast" : roll < 0.70 ? "barrage" : "aura");
+			break;
+		}
+
+		case "cast":
+		{
+			const frame = FrameAt(PERFECT_CAST_FRAMES, perfectTime);
+			if (frame < 0) { SetPerfectPhase("rest"); break; }
+			SetPerfectFrame("Cast", frame);
+			if (frame === 3 && !perfectStruck)
+			{
+				perfectStruck = true;
+				SpawnLoc34Projectile("orb", perfect.x + perfectFacing * 28, perfect.y - 46,
+					olly.x - perfect.x, olly.y - OLLY_HITBOX_HEIGHT * 0.5 - (perfect.y - 46));
+			}
+			break;
+		}
+
+		case "aura":
+		{
+			const frame = FrameAt(PERFECT_AURA_FRAMES, perfectTime);
+			if (frame < 0) { SetPerfectPhase("rest"); break; }
+			SetPerfectFrame("Aura", frame);
+			if (frame === 5 && !perfectStruck)
+			{
+				perfectStruck = true;
+				// Тёмная волна по всей арене: оглушает (замедляет) и бьёт, если Олли на земле
+				TriggerShake(5.0, 0.24);
+				if (Math.abs(olly.x - perfect.x) <= 260)
+				{
+					webSlowLeft = Math.max(webSlowLeft, 1.3);
+					olly.behaviors.Platform.maxSpeed = ollyMaxSpeed * 0.4;
+					if (olly.behaviors.Platform.isOnFloor)
+						HurtOlly(perfect.x, BOSS_PUSH_X * 1.15, BOSS_PUSH_Y, 2);
+				}
+			}
+			break;
+		}
+
+		case "barrage":
+		{
+			const frame = FrameAt(PERFECT_BARRAGE_FRAMES, perfectTime);
+			if (frame < 0) { SetPerfectPhase("rest"); break; }
+			SetPerfectFrame("Barrage", frame);
+			if (frame === 4 && !perfectStruck)
+			{
+				perfectStruck = true;
+				const angles = [-0.55, -0.28, 0, 0.28, 0.55];
+				const baseA = perfectFacing > 0 ? 0 : Math.PI;
+				for (const da of angles)
+				{
+					const a = baseA + da;
+					SpawnLoc34Projectile("orb", perfect.x + perfectFacing * 22, perfect.y - 36,
+						Math.cos(a), Math.sin(a));
+				}
+			}
+			break;
+		}
+
+		case "dead":
+		{
+			const frame = FrameAt(PERFECT_DIE_FRAMES, perfectTime);
+			SetPerfectFrame("Die", frame < 0 ? PERFECT_DIE_FRAMES.length - 1 : frame);
+			if (frame < 0 && !perfectStruck)
+			{
+				perfectStruck = true;
+				coreBaseY = perfectFloorY - CORE_HOVER;
+				core = runtime.objects.Core.createInstance(GAME_LAYER, perfect.x, coreBaseY);
+				core.setSize(28, 28);
+				core.setAnimation("Default", "beginning");
+			}
+			break;
+		}
+	}
+}
+
+function CurrentSwingDamage(): number
+{
+	// Третий удар в комбо (когда comboStep уже переключился на 1) бьёт вдвое сильнее
+	const isFinisher = comboResetLeft > 0 && comboStep === 1;
+	if (isFinisher)
+		TriggerShake(2.2, 0.08);
+	return isFinisher ? wrenchBaseDamage * 2 : wrenchBaseDamage;
+}
+
+function OnCollectPart(): void
+{
+	collectedParts += 1;
+	if (collectedParts % PARTS_PER_HEAL === 0 && ollyHealth < ollyMaxHealth)
+	{
+		ollyHealth += 1;
+		upgradeGlowLeft = 0.45;
+	}
+	if (collectedParts === 8)
+	{
+		ollyMaxHealth += 1;
+		ollyHealth = ollyMaxHealth;
+		upgradeGlowLeft = 0.55;
+	}
+	else if (collectedParts === 16)
+	{
+		wrenchBaseDamage = 2;
+		upgradeGlowLeft = 0.55;
+	}
+}
+
+function OnCollectCore(): void
+{
+	collectedCores += 1;
+	ollyMaxHealth += 1;
+	ollyHealth = ollyMaxHealth;
+	upgradeGlowLeft = 0.55;
 }
 
 // Утилиты
