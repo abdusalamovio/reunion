@@ -6,18 +6,12 @@ const GAME_LAYER = "Игра";
 // Ввод
 
 const KEY_LEFT = "KeyA";
-const KEY_LEFT_ALT = "ArrowLeft";
 const KEY_RIGHT = "KeyD";
-const KEY_RIGHT_ALT = "ArrowRight";
 const KEY_UP = "KeyW";      // по лестнице вверх
-const KEY_UP_ALT = "ArrowUp";
 const KEY_DOWN = "KeyS";    // по лестнице вниз
-const KEY_DOWN_ALT = "ArrowDown";
 const KEY_JUMP = "Space";
 const KEY_DASH = "ShiftLeft";
 const KEY_DASH_ALT = "ShiftRight";
-const KEY_ATTACK_ALT = "KeyJ";
-const KEY_ATTACK_ALT2 = "KeyF";
 const MOUSE_LEFT_BUTTON = 0;
 
 // Камера
@@ -460,8 +454,6 @@ function OnBeforeProjectStart(rt: IRuntime): void
 		{
 			if (e.code === KEY_DASH || e.code === KEY_DASH_ALT)
 				TryDash();
-			else if (e.code === KEY_ATTACK_ALT || e.code === KEY_ATTACK_ALT2)
-				TrySwing();
 			else if (e.code === KEY_JUMP)
 				jumpBufferLeft = JUMP_BUFFER_TIME;
 		}
@@ -663,10 +655,10 @@ function UpdateMovement(dt: number): void
 {
 	const platform = olly.behaviors.Platform;
 
-	if (heldKeys.has(KEY_LEFT) || heldKeys.has(KEY_LEFT_ALT))
+	if (heldKeys.has(KEY_LEFT))
 		platform.simulateControl("left");
 
-	if (heldKeys.has(KEY_RIGHT) || heldKeys.has(KEY_RIGHT_ALT))
+	if (heldKeys.has(KEY_RIGHT))
 		platform.simulateControl("right");
 
 	if (platform.isOnFloor)
@@ -704,8 +696,8 @@ function UpdateFacing(): void
 function UpdateLadders(): void
 {
 	const platform = olly.behaviors.Platform;
-	const up = heldKeys.has(KEY_UP) || heldKeys.has(KEY_UP_ALT);
-	const down = heldKeys.has(KEY_DOWN) || heldKeys.has(KEY_DOWN_ALT);
+	const up = heldKeys.has(KEY_UP);
+	const down = heldKeys.has(KEY_DOWN);
 	const ladder = LadderAtOlly();
 
 	if (!ladder)
