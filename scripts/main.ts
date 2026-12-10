@@ -423,6 +423,8 @@ let coreBaseY = 0;
 let spawnX = 0;
 let spawnY = 0;
 let leavingLevel = false;     // goToLayout вызван, новый макет ещё не начался
+let enteringFromRight = false; // вернулись с правого уровня — появиться у правого края
+let backExitCooldown = 0;      // задержка, чтобы не улететь обратно в первый кадр
 let portal: InstanceType.Portal | null = null;
 
 type PortalPhase = "Closed" | "Opening" | "Open" | "Closing";
@@ -523,6 +525,7 @@ function StartLevel(): void
 	core = null;
 
 	leavingLevel = false;
+	backExitCooldown = 0.8;
 	portal = runtime.objects.Portal.getFirstInstance();
 	portalPhase = "Closed";
 	portalTimeLeft = 0;
@@ -540,6 +543,20 @@ function StartLevel(): void
 
 	const viewportHeight = runtime.getViewportSize()[1];
 	runtime.layout.scale = Math.max(CAMERA_ZOOM, viewportHeight / runtime.layout.height);
+	if (enteringFromRight)
+	{
+		enteringFromRight = false;
+		if (portal)
+		{
+			olly.x = Math.max(spawnX, portal.x - 84);
+			olly.y = portal.y;
+		}
+		else
+		{
+			olly.x = Math.max(spawnX, runtime.layout.width - 84);
+		}
+		facing = -1;
+	}
 	SnapCameraToOlly();
 }
 
@@ -622,6 +639,9 @@ function Tick(): void
 		return;
 	}
 
+	if (backExitCooldown > 0)
+		backExitCooldown = Math.max(0, backExitCooldown - dt);
+
 	UpdateDash(dt);
 	if (dashTimeLeft <= 0)
 		UpdateMovement(dt);
@@ -643,6 +663,7 @@ function Tick(): void
 	UpdateCore();
 	UpdateScorch(dt);
 	UpdateAnimation(dt);
+	ClampCeiling();
 	CheckFellOutOfLevel();
 	UpdateCamera();
 	CheckLevelExit();
@@ -847,6 +868,17 @@ function RespawnOlly(): void
 	StopClimbing(0);
 	olly.behaviors.Platform.setVector(0, 0);
 	oneShot = null;
+
+	// Возвращаем живых боссов в «sleep», чтобы камера и арена сбросились к старту.
+	if (boss && bossPhase !== "dead")
+		bossPhase = "sleep";
+	if (automaton && automatonPhase !== "dead")
+		automatonPhase = "sleep";
+	if (shepherd && shepherdPhase !== "dead")
+		shepherdPhase = "sleep";
+	if (perfect && perfectPhase !== "dead")
+		perfectPhase = "sleep";
+
 	SnapCameraToOlly();
 }
 
@@ -1371,7 +1403,6 @@ function HurtOlly(fromX: number, pushX = CONTACT_PUSH_X, pushY = CONTACT_PUSH_Y,
 		scorchLeft = SCORCH_TIME;
 
 	const away = Math.sign(olly.x - fromX) || 1;
-	TriggerShake(damage >= 2 ? 4.5 : 3.0, 0.14);
 
 	if (ollyHealth <= 0)
 	{
@@ -1924,12 +1955,12 @@ function GetCameraTarget(): [number, number]
 
 	let x = olly.x + olly.behaviors.Platform.vectorX * CAMERA_LOOK_AHEAD;
 
-	// На арене босса фиксируем камеру у правого края, чтобы сцена/подиум
-	// на слое «Фон» (с параллаксом) стояли под боссом неподвижно.
-	if ((automaton && automatonPhase !== "sleep" && automatonPhase !== "dead")
+	// На арене босса фиксируем камеру у правого края, только пока Олли на арене.
+	const bossAwake = (automaton && automatonPhase !== "sleep" && automatonPhase !== "dead")
 		|| (boss && bossPhase !== "sleep" && bossPhase !== "dead")
 		|| (shepherd && shepherdPhase !== "sleep" && shepherdPhase !== "dead")
-		|| (perfect && perfectPhase !== "sleep" && perfectPhase !== "dead"))
+		|| (perfect && perfectPhase !== "sleep" && perfectPhase !== "dead");
+	if (bossAwake && olly.x > layout.width - visibleWidth * 1.15)
 		x = layout.width - halfWidth;
 
 	const y = olly.y - visibleHeight * CAMERA_HEIGHT_BIAS;
@@ -1937,6 +1968,19 @@ function GetCameraTarget(): [number, number]
 		Clamp(x, halfWidth, layout.width - halfWidth),
 		Clamp(y, halfHeight, layout.height - halfHeight),
 	];
+}
+
+// Потолок карты — Олли упирается головой в верхний край и не улетает выше крыши.
+function ClampCeiling(): void
+{
+	const minY = OLLY_HITBOX_HEIGHT + 4;
+	if (olly.y >= minY)
+		return;
+
+	olly.y = minY;
+	const platform = olly.behaviors.Platform;
+	if (platform.vectorY < 0)
+		platform.setVector(platform.vectorX, 0);
 }
 
 // Упал ниже карты — возвращаем на старт.
@@ -1959,6 +2003,15 @@ function CheckFellOutOfLevel(): void
 // ядро уже выпало, core === null = подобрано).
 function CheckLevelExit(): void
 {
+	const idx = LEVELS.indexOf(runtime.layout.name);
+	if (idx > 0 && backExitCooldown <= 0 && olly.x <= 24 && heldKeys.has(KEY_LEFT))
+	{
+		enteringFromRight = true;
+		leavingLevel = true;
+		runtime.goToLayout(LEVELS[idx - 1]);
+		return;
+	}
+
 	const bearDone = !boss || (bossPhase === "dead" && bossStruck && core === null);
 	const automatonDone = !automaton || (automatonPhase === "dead" && automatonStruck && core === null);
 	const shepherdDone = !shepherd || (shepherdPhase === "dead" && shepherdStruck && core === null);
@@ -1980,7 +2033,6 @@ function CheckLevelExit(): void
 	else if (olly.x < runtime.layout.width - EXIT_MARGIN)
 		return;
 
-	const idx = LEVELS.indexOf(runtime.layout.name);
 	if (idx < 0)
 		return;
 
@@ -3463,8 +3515,6 @@ function CurrentSwingDamage(): number
 {
 	// Третий удар в комбо (когда comboStep уже переключился на 1) бьёт вдвое сильнее
 	const isFinisher = comboResetLeft > 0 && comboStep === 1;
-	if (isFinisher)
-		TriggerShake(2.2, 0.08);
 	return isFinisher ? wrenchBaseDamage * 2 : wrenchBaseDamage;
 }
 
