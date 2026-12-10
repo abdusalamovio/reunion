@@ -530,7 +530,7 @@
 					"locked": false,
 					"world": {
 						"x": 385.82,
-						"y": 98.01,
+						"y": 137.7,
 						"width": 51.2,
 						"height": 34.4,
 						"originX": 0.5,
@@ -572,43 +572,6 @@
 						"height": 32.8,
 						"originX": 0.5,
 						"originY": 0.7927,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Bird",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "RunL",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 20016,
-					"sid": 420000000000038,
-					"tags": "",
-					"instanceVariables": {
-						"health": 2,
-						"patrolRange": 40
-					},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1219.1356201171875,
-						"y": 129.3314971923828,
-						"width": 50.4,
-						"height": 30.4,
-						"originX": 0.5,
-						"originY": 0.8289,
 						"color": [
 							1,
 							1,
@@ -771,9 +734,9 @@
 					"locked": false,
 					"world": {
 						"x": 231.74821389748917,
-						"y": 196.09563344519438,
-						"width": 47.46384884583938,
-						"height": 75.00622410212469,
+						"y": 208.7,
+						"width": 32.0,
+						"height": 44.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -811,9 +774,9 @@
 					"locked": false,
 					"world": {
 						"x": 267.4925537109375,
-						"y": 70.97472381591797,
-						"width": 74.57925951210399,
-						"height": 33.69181160094166,
+						"y": 124.5,
+						"width": 72.0,
+						"height": 25.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -851,9 +814,9 @@
 					"locked": false,
 					"world": {
 						"x": 389.80413818359375,
-						"y": 107.27923583984375,
-						"width": 100.68640666482997,
-						"height": 37.34663202804853,
+						"y": 144.1,
+						"width": 96.0,
+						"height": 26.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -891,9 +854,9 @@
 					"locked": false,
 					"world": {
 						"x": 489.64154052734375,
-						"y": 152.65988159179688,
-						"width": 89.97206201625727,
-						"height": 32.87021911340105,
+						"y": 168.6,
+						"width": 96.0,
+						"height": 26.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -931,51 +894,9 @@
 					"locked": false,
 					"world": {
 						"x": 595.9619140625,
-						"y": 112.46558380126953,
-						"width": 74.57925951210399,
-						"height": 33.69181160094166,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "NurseryColumn",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 34,
-					"sid": 966085974818148,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"Solid": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 496.1244812011719,
-						"y": 36.83119583129883,
-						"width": 44.1925765427975,
-						"height": 79.24426293608127,
+						"y": 146.9,
+						"width": 72.0,
+						"height": 25.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1015,9 +936,9 @@
 					"locked": false,
 					"world": {
 						"x": 420.1878356933594,
-						"y": 187.23558044433594,
-						"width": 44.1925765427975,
-						"height": 79.24426293608127,
+						"y": 195.1,
+						"width": 36.0,
+						"height": 68.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1097,48 +1018,11 @@
 					"locked": false,
 					"world": {
 						"x": 729.2084350585938,
-						"y": 83.94060516357422,
-						"width": 100.68640666482997,
-						"height": 37.34663202804853,
+						"y": 131.5,
+						"width": 96.0,
+						"height": 26.0,
 						"originX": 0.5,
 						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Caterpillar",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "RunL",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 38,
-					"sid": 617120185564194,
-					"tags": "",
-					"instanceVariables": {
-						"health": 2,
-						"patrolRange": 31
-					},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 725.22,
-						"y": 74.86,
-						"width": 51.2,
-						"height": 34.4,
-						"originX": 0.5,
-						"originY": 0.8256,
 						"color": [
 							1,
 							1,
@@ -1171,7 +1055,7 @@
 					"locked": false,
 					"world": {
 						"x": 593.0668334960938,
-						"y": 53.25472450256348,
+						"y": 94.0,
 						"width": 50.4,
 						"height": 30.4,
 						"originX": 0.5,
@@ -1211,9 +1095,9 @@
 					"locked": false,
 					"world": {
 						"x": 801.8132934570312,
-						"y": 172.109619140625,
-						"width": 89.97206201625727,
-						"height": 32.87021911340105,
+						"y": 179.1,
+						"width": 96.0,
+						"height": 26.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1253,51 +1137,9 @@
 					"locked": false,
 					"world": {
 						"x": 875.718994140625,
-						"y": 187.66871643066406,
-						"width": 44.1925765427975,
-						"height": 79.24426293608127,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "NurseryColumn",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 42,
-					"sid": 445357269484476,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"Solid": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 957.8362426757812,
-						"y": 36.39993667602539,
-						"width": 44.1925765427975,
-						"height": 79.24426293608127,
+						"y": 195.1,
+						"width": 36.0,
+						"height": 68.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1335,9 +1177,9 @@
 					"locked": false,
 					"world": {
 						"x": 958.7008056640625,
-						"y": 164.33008575439453,
-						"width": 89.97206201625727,
-						"height": 32.87021911340105,
+						"y": 174.9,
+						"width": 96.0,
+						"height": 26.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1372,44 +1214,7 @@
 					"locked": false,
 					"world": {
 						"x": 955.43,
-						"y": 156.3,
-						"width": 44,
-						"height": 32.8,
-						"originX": 0.5,
-						"originY": 0.7927,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Mouse",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "RunL",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 45,
-					"sid": 329952620584501,
-					"tags": "",
-					"instanceVariables": {
-						"health": 2,
-						"patrolRange": 27
-					},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 798.55,
-						"y": 164.08,
+						"y": 168.5,
 						"width": 44,
 						"height": 32.8,
 						"originX": 0.5,
@@ -1449,9 +1254,9 @@
 					"locked": false,
 					"world": {
 						"x": 1090.0887451171875,
-						"y": 132.77953338623047,
-						"width": 52.582319279527155,
-						"height": 31.654294237995742,
+						"y": 157.8,
+						"width": 50.0,
+						"height": 24.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1489,9 +1294,9 @@
 					"locked": false,
 					"world": {
 						"x": 1192.9515380859375,
-						"y": 85.67008209228516,
-						"width": 74.57925951210399,
-						"height": 33.69181160094166,
+						"y": 132.4,
+						"width": 72.0,
+						"height": 25.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1529,9 +1334,9 @@
 					"locked": false,
 					"world": {
 						"x": 1327.3646240234375,
-						"y": 124.13558197021484,
-						"width": 89.97206201625727,
-						"height": 32.87021911340105,
+						"y": 153.2,
+						"width": 96.0,
+						"height": 26.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1846,48 +1651,11 @@
 					"locked": false,
 					"world": {
 						"x": 1324.1,
-						"y": 115.92,
+						"y": 146.8,
 						"width": 51.2,
 						"height": 34.4,
 						"originX": 0.5,
 						"originY": 0.8256,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Mouse",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "RunL",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 68,
-					"sid": 768987446141915,
-					"tags": "",
-					"instanceVariables": {
-						"health": 2,
-						"patrolRange": 40
-					},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1333.1,
-						"y": 226,
-						"width": 44,
-						"height": 32.8,
-						"originX": 0.5,
-						"originY": 0.7927,
 						"color": [
 							1,
 							1,
@@ -1923,9 +1691,9 @@
 					"locked": false,
 					"world": {
 						"x": 1436.71728515625,
-						"y": 74.43286895751953,
-						"width": 74.57925951210399,
-						"height": 33.69181160094166,
+						"y": 126.4,
+						"width": 72.0,
+						"height": 25.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1965,9 +1733,9 @@
 					"locked": false,
 					"world": {
 						"x": 1398.252031449455,
-						"y": 179.24059859804007,
-						"width": 48.514510535457475,
-						"height": 99.557352701583,
+						"y": 195.1,
+						"width": 36.0,
+						"height": 68.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -2007,9 +1775,9 @@
 					"locked": false,
 					"world": {
 						"x": 1185.7891845703125,
-						"y": 197.60890197753906,
-						"width": 36.22682046492355,
-						"height": 72.8452571057947,
+						"y": 208.7,
+						"width": 32.0,
+						"height": 44.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
