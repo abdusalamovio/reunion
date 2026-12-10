@@ -573,578 +573,6 @@
 					"materialSurfaceType": "smooth"
 				},
 				{
-					"type": "YardPedestal",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 40054,
-					"sid": 493998974609493,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"Solid": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 260,
-						"y": 198.0,
-						"width": 42,
-						"height": 36,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"z": 0
-					},
-					"materialSurfaceType": "smooth"
-				},
-				{
-					"type": "YardPlatformM",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 40055,
-					"sid": 630407489521904,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"JumpThru": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 370,
-						"y": 162,
-						"width": 76,
-						"height": 16,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"z": 0
-					},
-					"materialSurfaceType": "smooth"
-				},
-				{
-					"type": "YardPlatformL",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 40056,
-					"sid": 264017351085810,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"JumpThru": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 515,
-						"y": 134,
-						"width": 108,
-						"height": 18,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"z": 0
-					},
-					"materialSurfaceType": "smooth"
-				},
-				{
-					"type": "YardColumn",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 40057,
-					"sid": 543614355764788,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"Solid": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 660,
-						"y": 184.0,
-						"width": 30,
-						"height": 64,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"z": 0
-					},
-					"materialSurfaceType": "smooth"
-				},
-				{
-					"type": "YardPlatformS",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 40058,
-					"sid": 620646292670684,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"JumpThru": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 765,
-						"y": 154,
-						"width": 54,
-						"height": 16,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"z": 0
-					},
-					"materialSurfaceType": "smooth"
-				},
-				{
-					"type": "YardPlatformL",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 40059,
-					"sid": 244452715166403,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"JumpThru": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 905,
-						"y": 128,
-						"width": 108,
-						"height": 18,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"z": 0
-					},
-					"materialSurfaceType": "smooth"
-				},
-				{
-					"type": "YardPedestal",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 40060,
-					"sid": 399468716796527,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"Solid": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1050,
-						"y": 198.0,
-						"width": 42,
-						"height": 36,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"z": 0
-					},
-					"materialSurfaceType": "smooth"
-				},
-				{
-					"type": "YardPlatformM",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 40061,
-					"sid": 157807365783319,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"JumpThru": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1170,
-						"y": 160,
-						"width": 76,
-						"height": 16,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"z": 0
-					},
-					"materialSurfaceType": "smooth"
-				},
-				{
-					"type": "YardPlatformL",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 40062,
-					"sid": 669250911150110,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"JumpThru": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1320,
-						"y": 126,
-						"width": 108,
-						"height": 18,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"z": 0
-					},
-					"materialSurfaceType": "smooth"
-				},
-				{
-					"type": "YardPlatformM",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 40063,
-					"sid": 833754904593501,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"JumpThru": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1485,
-						"y": 156,
-						"width": 76,
-						"height": 16,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"z": 0
-					},
-					"materialSurfaceType": "smooth"
-				},
-				{
-					"type": "YardPlatformS",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 40064,
-					"sid": 253100792641133,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"JumpThru": {
-							"properties": {
-								"enabled": true
-							}
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1625,
-						"y": 136,
-						"width": 54,
-						"height": 16,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"z": 0
-					},
-					"materialSurfaceType": "smooth"
-				},
-				{
-					"type": "YardPedestal",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 40065,
-					"sid": 120134381475971,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"Solid": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1735,
-						"y": 198.0,
-						"width": 42,
-						"height": 36,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"z": 0
-					},
-					"materialSurfaceType": "smooth"
-				},
-				{
-					"type": "Spring",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Yard",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 40066,
-					"sid": 256180879453400,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"Solid": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": false,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 605,
-						"y": 216.0,
-						"width": 28,
-						"height": 22,
-						"originX": 0.5,
-						"originY": 1,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Spring",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Yard",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 40067,
-					"sid": 229650017669227,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"Solid": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": false,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1250,
-						"y": 216.0,
-						"width": 28,
-						"height": 22,
-						"originX": 0.5,
-						"originY": 1,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
 					"type": "Portal",
 					"properties": {
 						"initially-visible": true,
@@ -1175,228 +603,6 @@
 						],
 						"z": 0,
 						"angle": 0
-					},
-					"materialSurfaceType": "smooth"
-				},
-				{
-					"type": "Mutt",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "RunL",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 40069,
-					"sid": 863440994305143,
-					"tags": "",
-					"instanceVariables": {
-						"health": 4,
-						"patrolRange": 120
-					},
-					"behaviors": {},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 440,
-						"y": 216,
-						"width": 67.5,
-						"height": 45.8,
-						"originX": 0.5,
-						"originY": 0.632,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"z": 0
-					},
-					"materialSurfaceType": "smooth"
-				},
-				{
-					"type": "Crow",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "RunL",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 40070,
-					"sid": 839624419392440,
-					"tags": "",
-					"instanceVariables": {
-						"health": 3,
-						"patrolRange": 125
-					},
-					"behaviors": {},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 610,
-						"y": 76,
-						"width": 55.0,
-						"height": 38.9,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"z": 0
-					},
-					"materialSurfaceType": "smooth"
-				},
-				{
-					"type": "Dachshund",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "RunL",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 40071,
-					"sid": 656348327861102,
-					"tags": "",
-					"instanceVariables": {
-						"health": 3,
-						"patrolRange": 140
-					},
-					"behaviors": {},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 830,
-						"y": 216,
-						"width": 47.0,
-						"height": 40.1,
-						"originX": 0.5,
-						"originY": 0.5948,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"z": 0
-					},
-					"materialSurfaceType": "smooth"
-				},
-				{
-					"type": "Mutt",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "RunL",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 40072,
-					"sid": 424379104305126,
-					"tags": "",
-					"instanceVariables": {
-						"health": 4,
-						"patrolRange": 115
-					},
-					"behaviors": {},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1170,
-						"y": 216,
-						"width": 67.5,
-						"height": 45.8,
-						"originX": 0.5,
-						"originY": 0.632,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"z": 0
-					},
-					"materialSurfaceType": "smooth"
-				},
-				{
-					"type": "Crow",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "RunL",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 40073,
-					"sid": 463491655829045,
-					"tags": "",
-					"instanceVariables": {
-						"health": 3,
-						"patrolRange": 135
-					},
-					"behaviors": {},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1360,
-						"y": 74,
-						"width": 55.0,
-						"height": 38.9,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"z": 0
-					},
-					"materialSurfaceType": "smooth"
-				},
-				{
-					"type": "Dachshund",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "RunL",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 40074,
-					"sid": 431032638453735,
-					"tags": "",
-					"instanceVariables": {
-						"health": 3,
-						"patrolRange": 135
-					},
-					"behaviors": {},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 1570,
-						"y": 216,
-						"width": 47.0,
-						"height": 40.1,
-						"originX": 0.5,
-						"originY": 0.5948,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"angle": 0,
-						"z": 0
 					},
 					"materialSurfaceType": "smooth"
 				},
@@ -1448,6 +654,769 @@
 						"z": 0,
 						"angle": 0
 					}
+				},
+				{
+					"type": "YardPedestal",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 40370,
+					"sid": 219953096241457,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Solid": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 230.0,
+						"y": 202.2,
+						"width": 38.0,
+						"height": 30.0,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"z": 0
+					},
+					"materialSurfaceType": "smooth"
+				},
+				{
+					"type": "YardColumn",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 40371,
+					"sid": 945049588729794,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Solid": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 350.0,
+						"y": 191.2,
+						"width": 24.0,
+						"height": 52.0,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"z": 0
+					},
+					"materialSurfaceType": "smooth"
+				},
+				{
+					"type": "YardPlatformL",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 40372,
+					"sid": 307418878361968,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"JumpThru": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 350.0,
+						"y": 160.0,
+						"width": 108.0,
+						"height": 16.0,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"z": 0
+					},
+					"materialSurfaceType": "smooth"
+				},
+				{
+					"type": "YardColumn",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 40373,
+					"sid": 979998354449886,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Solid": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 495.0,
+						"y": 186.2,
+						"width": 24.0,
+						"height": 62.0,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"z": 0
+					},
+					"materialSurfaceType": "smooth"
+				},
+				{
+					"type": "YardPlatformM",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 40374,
+					"sid": 467127785853062,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"JumpThru": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 495.0,
+						"y": 151.0,
+						"width": 78.0,
+						"height": 14.0,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"z": 0
+					},
+					"materialSurfaceType": "smooth"
+				},
+				{
+					"type": "Crow",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "RunL",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 40375,
+					"sid": 767778430184213,
+					"tags": "",
+					"instanceVariables": {
+						"health": 3,
+						"patrolRange": 125
+					},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 495.0,
+						"y": 96.0,
+						"width": 55.0,
+						"height": 38.9,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"z": 0
+					},
+					"materialSurfaceType": "smooth"
+				},
+				{
+					"type": "Mutt",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "RunL",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 40376,
+					"sid": 922358799620280,
+					"tags": "",
+					"instanceVariables": {
+						"health": 4,
+						"patrolRange": 120
+					},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 670.0,
+						"y": 216.0,
+						"width": 67.5,
+						"height": 45.8,
+						"originX": 0.5,
+						"originY": 0.632,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"z": 0
+					},
+					"materialSurfaceType": "smooth"
+				},
+				{
+					"type": "Spring",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Yard",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 40377,
+					"sid": 931726687009507,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Solid": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": false,
+								"tags": ""
+							}
+						}
+					},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 825.0,
+						"y": 216.0,
+						"width": 24.0,
+						"height": 32.0,
+						"originX": 0.5,
+						"originY": 1,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "YardColumn",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 40378,
+					"sid": 245669175018230,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Solid": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 955.0,
+						"y": 187.2,
+						"width": 24.0,
+						"height": 60.0,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"z": 0
+					},
+					"materialSurfaceType": "smooth"
+				},
+				{
+					"type": "YardPlatformL",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 40379,
+					"sid": 113768479062405,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"JumpThru": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 955.0,
+						"y": 152.0,
+						"width": 108.0,
+						"height": 16.0,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"z": 0
+					},
+					"materialSurfaceType": "smooth"
+				},
+				{
+					"type": "YardColumn",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 40380,
+					"sid": 692347376682321,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Solid": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1110.0,
+						"y": 187.2,
+						"width": 24.0,
+						"height": 60.0,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"z": 0
+					},
+					"materialSurfaceType": "smooth"
+				},
+				{
+					"type": "YardPlatformL",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 40381,
+					"sid": 135253383156848,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"JumpThru": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1110.0,
+						"y": 152.0,
+						"width": 108.0,
+						"height": 16.0,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"z": 0
+					},
+					"materialSurfaceType": "smooth"
+				},
+				{
+					"type": "YardPedestal",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 40382,
+					"sid": 245985227693356,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Solid": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1230.0,
+						"y": 202.2,
+						"width": 38.0,
+						"height": 30.0,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"z": 0
+					},
+					"materialSurfaceType": "smooth"
+				},
+				{
+					"type": "Dachshund",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "RunL",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 40383,
+					"sid": 321448405722672,
+					"tags": "",
+					"instanceVariables": {
+						"health": 3,
+						"patrolRange": 140
+					},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1375.0,
+						"y": 216.0,
+						"width": 47.0,
+						"height": 40.1,
+						"originX": 0.5,
+						"originY": 0.5948,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"z": 0
+					},
+					"materialSurfaceType": "smooth"
+				},
+				{
+					"type": "YardColumn",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 40384,
+					"sid": 217065793232234,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Solid": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1560.0,
+						"y": 191.2,
+						"width": 24.0,
+						"height": 52.0,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"z": 0
+					},
+					"materialSurfaceType": "smooth"
+				},
+				{
+					"type": "YardPlatformL",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 40385,
+					"sid": 628158702042655,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"JumpThru": {
+							"properties": {
+								"enabled": true
+							}
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1560.0,
+						"y": 160.0,
+						"width": 108.0,
+						"height": 16.0,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"z": 0
+					},
+					"materialSurfaceType": "smooth"
+				},
+				{
+					"type": "Crow",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "RunL",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 40386,
+					"sid": 275758226044428,
+					"tags": "",
+					"instanceVariables": {
+						"health": 3,
+						"patrolRange": 125
+					},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1560.0,
+						"y": 100.0,
+						"width": 55.0,
+						"height": 38.9,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"z": 0
+					},
+					"materialSurfaceType": "smooth"
+				},
+				{
+					"type": "YardPedestal",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Default",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 40387,
+					"sid": 201173832198255,
+					"tags": "",
+					"instanceVariables": {},
+					"behaviors": {
+						"Solid": {
+							"properties": {
+								"enabled": true,
+								"use-instance-tags": true,
+								"tags": ""
+							}
+						}
+					},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1685.0,
+						"y": 202.2,
+						"width": 38.0,
+						"height": 30.0,
+						"originX": 0.5,
+						"originY": 0.5,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"z": 0
+					},
+					"materialSurfaceType": "smooth"
+				},
+				{
+					"type": "Mutt",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "RunL",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 40388,
+					"sid": 630888048307034,
+					"tags": "",
+					"instanceVariables": {
+						"health": 4,
+						"patrolRange": 120
+					},
+					"behaviors": {},
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 1755.0,
+						"y": 216.0,
+						"width": 67.5,
+						"height": 45.8,
+						"originX": 0.5,
+						"originY": 0.632,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"angle": 0,
+						"z": 0
+					},
+					"materialSurfaceType": "smooth"
 				}
 			],
 			"sid": 150942243821198,

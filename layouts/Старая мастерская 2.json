@@ -303,9 +303,9 @@
 					"locked": false,
 					"world": {
 						"x": 184.12799072265625,
-						"y": 182.7132110595703,
-						"width": 48.49791650230708,
-						"height": 31.885534491958936,
+						"y": 181.7,
+						"width": 44.0,
+						"height": 24.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -343,9 +343,9 @@
 					"locked": false,
 					"world": {
 						"x": 420.69512939453125,
-						"y": 105.10755920410156,
-						"width": 79.38345099426607,
-						"height": 19.28199677471673,
+						"y": 137.5,
+						"width": 72.0,
+						"height": 15.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -385,9 +385,9 @@
 					"locked": false,
 					"world": {
 						"x": 148.9168975799643,
-						"y": 128.21394409401051,
-						"width": 47.00590627966329,
-						"height": 138.19137191240475,
+						"y": 160.0,
+						"width": 32.0,
+						"height": 70.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -427,9 +427,9 @@
 					"locked": false,
 					"world": {
 						"x": 275.2710876464844,
-						"y": 180.10754776000977,
-						"width": 34.64736606668931,
-						"height": 31.95239750745879,
+						"y": 178.0,
+						"width": 36.0,
+						"height": 34.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -467,9 +467,9 @@
 					"locked": false,
 					"world": {
 						"x": 294.51654052734375,
-						"y": 65.23388671875,
-						"width": 82.66986991553557,
-						"height": 21.22034187414323,
+						"y": 117.6,
+						"width": 86.0,
+						"height": 17.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -836,9 +836,9 @@
 					"locked": false,
 					"world": {
 						"x": 115.95717726706592,
-						"y": 130.28986047877913,
-						"width": 33.288188242482164,
-						"height": 138.19398091682194,
+						"y": 158.8,
+						"width": 26.0,
+						"height": 74.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -849,48 +849,6 @@
 						],
 						"z": 0,
 						"angle": 0
-					}
-				},
-				{
-					"type": "WorkshopColumn",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Default",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 194,
-					"sid": 123495497615554,
-					"tags": "",
-					"instanceVariables": {},
-					"behaviors": {
-						"Solid": {
-							"properties": {
-								"enabled": true,
-								"use-instance-tags": true,
-								"tags": ""
-							}
-						}
-					},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 566.9995727539062,
-						"y": 46.10368728637695,
-						"width": 36.90133225562437,
-						"height": 96.17761675982194,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 3.134078124017547
 					}
 				},
 				{
@@ -920,9 +878,9 @@
 					"locked": false,
 					"world": {
 						"x": 526.0350341796875,
-						"y": 181.0709228515625,
-						"width": 34.64736606668931,
-						"height": 31.95239750745879,
+						"y": 178.0,
+						"width": 36.0,
+						"height": 34.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -967,9 +925,9 @@
 					"locked": false,
 					"world": {
 						"x": 653.2416381835938,
-						"y": 184.95176696777344,
-						"width": 41.246874753460474,
-						"height": 30.634492743112503,
+						"y": 183.3,
+						"width": 38.0,
+						"height": 24.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1009,9 +967,9 @@
 					"locked": false,
 					"world": {
 						"x": 819.6867065429688,
-						"y": 179.34609985351562,
-						"width": 34.64736606668931,
-						"height": 31.95239750745879,
+						"y": 178.0,
+						"width": 36.0,
+						"height": 34.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1049,9 +1007,9 @@
 					"locked": false,
 					"world": {
 						"x": 733.8770141601562,
-						"y": 59.90225601196289,
-						"width": 82.66986991553557,
-						"height": 21.22034187414323,
+						"y": 114.9,
+						"width": 86.0,
+						"height": 17.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1091,7 +1049,7 @@
 					"locked": false,
 					"world": {
 						"x": 653.2413295598519,
-						"y": 171.1531982421875,
+						"y": 171.8,
 						"width": 27.308412073955424,
 						"height": 28.424854227315905,
 						"originX": 0.5,
@@ -1133,9 +1091,9 @@
 					"locked": false,
 					"world": {
 						"x": 909.3786010742188,
-						"y": 150.45533752441406,
-						"width": 36.90133225562437,
-						"height": 96.17761675982194,
+						"y": 160.0,
+						"width": 32.0,
+						"height": 70.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1173,9 +1131,9 @@
 					"locked": false,
 					"world": {
 						"x": 987.4266357421875,
-						"y": 93.10505676269531,
-						"width": 82.66986991553557,
-						"height": 21.22034187414323,
+						"y": 131.5,
+						"width": 86.0,
+						"height": 17.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1213,9 +1171,9 @@
 					"locked": false,
 					"world": {
 						"x": 1088.32861328125,
-						"y": 68.09515380859375,
-						"width": 79.38345099426607,
-						"height": 19.28199677471673,
+						"y": 119.0,
+						"width": 72.0,
+						"height": 15.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1255,9 +1213,9 @@
 					"locked": false,
 					"world": {
 						"x": 1145.4627291449565,
-						"y": 127.60146565441656,
-						"width": 49.4062816683807,
-						"height": 143.61018349786383,
+						"y": 160.0,
+						"width": 32.0,
+						"height": 70.0,
 						"originX": 0.5,
 						"originY": 0.5,
 						"color": [
@@ -1291,42 +1249,6 @@
 					"locked": false,
 					"world": {
 						"x": 385.0,
-						"y": 193.7,
-						"width": 44.0,
-						"height": 35.56,
-						"originX": 0.5,
-						"originY": 0.6937,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Spider",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "RunL",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 40025,
-					"sid": 996082171381027,
-					"tags": "",
-					"instanceVariables": {
-						"health": 3,
-						"patrolRange": 40
-					},
-					"behaviors": {},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 735.0,
 						"y": 193.7,
 						"width": 44.0,
 						"height": 35.56,
@@ -1399,82 +1321,11 @@
 					"locked": false,
 					"world": {
 						"x": 455.0,
-						"y": 62.0,
+						"y": 96.0,
 						"width": 57.2,
 						"height": 45.47,
 						"originX": 0.5,
 						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Drone",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "RunL",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 40028,
-					"sid": 996082171381030,
-					"tags": "",
-					"instanceVariables": {
-						"health": 3,
-						"patrolRange": 45
-					},
-					"behaviors": {},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 855.0,
-						"y": 92.0,
-						"width": 57.2,
-						"height": 45.47,
-						"originX": 0.5,
-						"originY": 0.5,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Furnace",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "IdleR",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 40029,
-					"sid": 996082171381031,
-					"tags": "",
-					"instanceVariables": {
-						"health": 3
-					},
-					"behaviors": {},
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 585.0,
-						"y": 193.7,
-						"width": 58.0,
-						"height": 52.0,
-						"originX": 0.5,
-						"originY": 0.7885,
 						"color": [
 							1,
 							1,
